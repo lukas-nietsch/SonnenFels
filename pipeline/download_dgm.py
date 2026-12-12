@@ -3,6 +3,7 @@
 
 - Quelle DGM1:  https://download1.bayernwolke.de/a/dgm/dgm1/<X_Y>.tif
 - Quelle LiDAR: https://geodaten.bayern.de/odd_data/laser/<X_Y>.laz  (--source laser)
+- Quelle DOM20:  https://download1.bayernwolke.de/a/dom20/DOM/32<X_Y>_20_DOM.tif  (--source dom20 → dom20/<X_Y>.tif)
 - Fortsetzbar: vollständige Dateien (Größe == Content-Length) werden übersprungen.
 - Schreibt erst nach <name>.tif.part und benennt nach erfolgreicher Prüfung um.
 - Fehlende Kacheln (HTTP 404, z. B. außerhalb Bayerns) werden protokolliert.
@@ -25,6 +26,9 @@ SOURCES = {
     "dgm1": ("https://download1.bayernwolke.de/a/dgm/dgm1/{}.tif", ".tif",
              (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"), ROOT / "dgm"),
     "laser": ("https://geodaten.bayern.de/odd_data/laser/{}.laz", ".laz", (b"LASF",), ROOT / "lidar"),
+    # DOM20: Oberflächenmodell 20 cm (Bildkorrelation, mit Vegetation/Gebäuden), ~40 MB/Kachel
+    "dom20": ("https://download1.bayernwolke.de/a/dom20/DOM/32{}_20_DOM.tif", ".tif",
+              (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"), ROOT / "dom20"),
 }
 BASE_URL, EXT, MAGIC, _ = SOURCES["dgm1"]
 USER_AGENT = "sonnenFels-dgm-downloader/0.1"

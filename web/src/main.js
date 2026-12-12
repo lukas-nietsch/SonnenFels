@@ -7,7 +7,7 @@ import { berlinDate, berlinMinutes, berlinToday, compass16, fmtMinutes, fmtTime,
 
 const DATA = `${import.meta.env.BASE_URL}data`;
 const NO_DATA_COLOR = '#a8a29e';
-const SEG_COLOR = { sun: '#f59e0b', terrain: '#7c3aed', away: '#1e3a8a', night: '#1e3a8a' };
+const SEG_COLOR = { sun: '#f59e0b', canopy: '#84cc16', forest: '#15803d', terrain: '#7c3aed', away: '#1e3a8a', night: '#1e3a8a' };
 
 // ------------------------------------------------------------------ Karte
 const map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([49.75, 11.35], 11);
@@ -59,13 +59,14 @@ const state = {
   selected: null,   // Detail-JSON
   playing: false,
   sunTable: null,
+  forest: localStorage.getItem('sonnenfels.forest') !== '0',   // Wald (DOM) berücksichtigen
 };
 
 const $ = (sel) => document.querySelector(sel);
 const ui = {
   date: $('#date'), slider: $('#time'), time: $('#time-label'), play: $('#play'),
   today: $('#today'), sunInfo: $('#sun-info'), track: $('#time-track'),
-  search: $('#search'), names: $('#crag-names'),
+  search: $('#search'), names: $('#crag-names'), forest: $('#forest'),
 };
 
 const panel = new Panel($('#panel'), { onClose: () => select(null) });
@@ -133,7 +134,7 @@ function drawSegments(sun) {
   segLayer.clearLayers();
   if (!state.selected) return;
   for (const s of state.selected.segments) {
-    const color = SEG_COLOR[segmentState(s, sun)];
+    const color = SEG_COLOR[segmentState(s, sun, 1, state.forest)];
     const p0 = [s.lat, s.lon];
     L.polyline([p0, offset(p0, s.aspect, 7)], { color, weight: 3, opacity: 0.9, interactive: false }).addTo(segLayer);
     L.circleMarker(p0, { radius: 2.5, color, weight: 1, fillOpacity: 1, interactive: false }).addTo(segLayer);
@@ -145,7 +146,7 @@ function colorPins(sun) {
   if (!state.sunTable) return;
   for (const c of state.crags) {
     if (c.sunRow == null) continue;
-    markers.get(c.id).setStyle({ fillColor: shareColor(state.sunTable.share(c.sunRow, sun)) });
+    markers.get(c.id).setStyle({ fillColor: shareColor(state.sunTable.share(c.sunRow, sun, state.forest ? 1 : 0)) });
   }
 }
 
@@ -184,6 +185,8 @@ function update() {
   const times = updateTrack(center);
 
   ui.date.value = state.day;
+  ui.forest.setAttribute('aria-pressed', String(state.forest));
+  ui.forest.title = state.forest ? 'Schatten von Gelände und Wald (DOM20)' : 'Nur Geländeschatten (ohne Bäume)';
   ui.slider.value = state.minutes;
   ui.time.textContent = fmtMinutes(state.minutes);
   ui.sunInfo.innerHTML = sun.altitude > 0
@@ -196,7 +199,7 @@ function update() {
   drawSegments(sun);
   const c = map.getCenter();
   colorPins(state.selected ? sun : sunPosition(date, c.lat, c.lng));
-  if (state.selected) panel.update({ day: state.day, minutes: state.minutes, sun });
+  if (state.selected) panel.update({ day: state.day, minutes: state.minutes, sun, forest: state.forest });
 }
 
 // ------------------------------------------------------------------ Bedienung
@@ -215,6 +218,11 @@ for (const btn of document.querySelectorAll('[data-day-step]')) {
     update();
   });
 }
+ui.forest.addEventListener('click', () => {
+  state.forest = !state.forest;
+  localStorage.setItem('sonnenfels.forest', state.forest ? '1' : '0');
+  update();
+});
 ui.search.addEventListener('change', () => {
   const c = state.crags.find((x) => x.name.toLowerCase() === ui.search.value.trim().toLowerCase());
   if (c) { select(c.id); ui.search.blur(); }

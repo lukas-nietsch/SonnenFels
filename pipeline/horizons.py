@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
-"""Phase 3 / W2: Horizontprofil je Wandsegment (vorerst nur Felsen mit Konfidenz `hoch`).
+"""Phase 3 / W2: Horizontprofile je Wandsegment (ohne --all-confidence nur Konfidenz `hoch`).
 
-Beobachter: Segment-Schwerpunkt, OBS_OUT m entlang der Exposition nach außen versetzt,
-Höhe = Wandfuß + halbe Wandhöhe (mind. Oberfläche am Beobachter + OBS_UP m).
+Beobachter: Segment-Schwerpunkt, OBS_OUT m entlang der Exposition nach außen versetzt, in drei
+Höhenstufen (LEVELS):
+  0 Wandfuß  = Gelände am Beobachter + FOOT_UP m
+  1 Mitte    = Wandfuß des Segments + halbe Segmenthöhe (mind. Stufe 0)
+  2 Oben     = Oberkante des Segments − TOP_DOWN m        (mind. Stufe 1)
+Drei Varianten (VARIANTS):
+  0 Gelände     = DGM1 + LiDAR-Felstürme
+  1 Wald        = zusätzlich Oberflächenmodell DOM20 (1-m-Maximum, data/dom1.vrt, siehe dom_raster.py)
+                  ab DOM_MIN_D m vom Beobachter (z. B. Wald am Gegenhang), als undurchsichtig
+  2 Kronendach  = zusätzlich DOM20 auch näher als DOM_MIN_D (Kronendach direkt vor/über der Wand).
+                  Sonne über Variante 1, aber unter Variante 2 = „gefilterte Sonne“: kommt nur durch
+                  Lücken im Kronendach. Wird in der App getrennt ausgewiesen, nicht als Sonne gezählt.
+                  (Später ggf. Durchlässigkeitsmodell, siehe CLAUDE.md „Roadmap“.)
 
 Strahlen in 360 Azimute (1°):
   - Nahbereich  MIN_D … NEAR_D m aus dem 1-m-DGM  (data/dgm1.vrt); wo LiDAR-Raster vorliegen
@@ -14,7 +25,8 @@ Horizontwinkel = max. Höhenwinkel entlang des Strahls.
 
 Kodierung: uint8, Wert v ↔ Winkel v/2 − 10 Grad (Bereich −10 … 117,5°, 0,5°-Schritte).
 
-Ausgabe: data/horizons.npz  (fid: Segment-FID aus walls.gpkg, crag_id, horizon[n, 360] uint8)
+Ausgabe: data/horizons.npz  (fid: Segment-FID aus walls.gpkg, crag_id,
+         horizon[n, 3 Varianten, 3 Stufen, 360] uint8)
 
 Aufruf:  python3 pipeline/horizons.py [--ids 1830 ...] [--workers 12]
 Neu erzeugen des 5-m-DGM:
@@ -31,7 +43,12 @@ from osgeo import gdal, ogr
 from common import DATA, DGM
 
 OBS_OUT = 2.0
-OBS_UP = 1.0
+FOOT_UP = 2.0          # m, Wandfuß-Beobachter über Gelände
+TOP_DOWN = 2.0         # m, oberer Beobachter unter der Segment-Oberkante
+LEVELS = ("Wandfuß", "Mitte", "Oben")
+VARIANTS = ("Gelände", "Wald", "Kronendach")
+DOM_MIN_D = 25.0       # m, näheres Kronendach → Variante 2
+DOM_VRT = DATA / "dom1.vrt"
 MIN_D = 3.0
 NEAR_D = 300.0
 FAR_D = 3000.0
@@ -111,12 +128,14 @@ def max_angle(grid, ox, oy, oz, d):
 _dgm = None
 _far = None
 _rs = None
+_dom = None
 
 
 def _init(use_lidar=True):
-    global _dgm, _far, _rs
+    global _dgm, _far, _rs, _dom
     gdal.UseExceptions()
     _dgm = DGM()
+    _dom = DGM(DOM_VRT) if DOM_VRT.exists() else None
     _far = gdal.Open(str(DATA / "dgm5.tif"))
     if use_lidar:
         try:
@@ -143,24 +162,38 @@ def add_lidar_rock(z1, x0, y1, cx, cy):
 def crag_horizons(job):
     cx, cy, segs = job
     z1, x0, y1 = _dgm.window(cx, cy, int(CRAG_EXTENT + NEAR_D + 10))
-    lidar = add_lidar_rock(z1, x0, y1, cx, cy)
-    near = Grid(z1, x0, y1, 1.0)
+    add_lidar_rock(z1, x0, y1, cx, cy)
+    terrain = Grid(z1, x0, y1, 1.0)
+    forest = None
+    if _dom is not None:
+        zd, _, _ = _dom.window(cx, cy, int(CRAG_EXTENT + NEAR_D + 10))
+        forest = Grid(np.fmax(z1, zd), x0, y1, 1.0)     # DOM-Lücken → Gelände
     far = read_far(_far, cx, cy, CRAG_EXTENT + FAR_D + 20)
     out = []
     for fid, sx, sy, aspect, z_base, height in segs:
         a = math.radians(aspect)
         ox, oy = sx + OBS_OUT * math.sin(a), sy + OBS_OUT * math.cos(a)
-        zg = near.sample(np.array([sx]), np.array([sy]))[0]
-        zo = near.sample(np.array([ox]), np.array([oy]))[0]
-        if np.isnan(zg) or np.isnan(zo):
-            out.append((fid, np.full(N_AZ, encode(np.array(-10.0)), np.uint8)))
+        zo = terrain.sample(np.array([ox]), np.array([oy]))[0]
+        if np.isnan(zo):
+            out.append((fid, np.full((3, 3, N_AZ), encode(np.array(-10.0)), np.uint8)))
             continue
-        if lidar and z_base is not None:
-            oz = max(z_base + max(height or 0.0, 0.0) / 2, zo + OBS_UP)
-        else:
-            oz = zg + OBS_UP
-        h = np.maximum(max_angle(near, ox, oy, oz, D_NEAR), max_angle(far, ox, oy, oz, D_FAR))
-        out.append((fid, encode(h)))
+        foot = zo + FOOT_UP
+        zb = z_base if z_base is not None else zo
+        hgt = max(height or 0.0, 0.0)
+        mid = max(zb + hgt / 2, foot)
+        levels = (foot, mid, max(zb + hgt - TOP_DOWN, mid))
+        res = np.empty((3, 3, N_AZ), np.uint8)
+        for li, oz in enumerate(levels):
+            hf = max_angle(far, ox, oy, oz, D_FAR)
+            ht = np.maximum(max_angle(terrain, ox, oy, oz, D_NEAR), hf)
+            res[0, li] = encode(ht)
+            if forest is None:
+                res[1, li] = res[2, li] = res[0, li]
+                continue
+            hw = np.maximum(max_angle(forest, ox, oy, oz, D_NEAR[D_NEAR >= DOM_MIN_D]), ht)
+            res[1, li] = encode(hw)
+            res[2, li] = encode(np.maximum(max_angle(forest, ox, oy, oz, D_NEAR[D_NEAR < DOM_MIN_D]), hw))
+        out.append((fid, res))
     return out
 
 
@@ -203,7 +236,8 @@ def main():
                 print(f"  {k}/{len(jobs)} ({time.time() - t0:.0f} s)", flush=True)
     np.savez_compressed(DATA / "horizons.npz", fid=np.array(fids), crag_id=np.array(cids),
                         horizon=np.array(hors, dtype=np.uint8))
-    print(f"fertig in {time.time() - t0:.0f} s -> data/horizons.npz")
+    print(f"fertig in {time.time() - t0:.0f} s -> data/horizons.npz"
+          + ("" if DOM_VRT.exists() else "  (ohne DOM: Wald-Variante = Gelände)"))
 
 
 if __name__ == "__main__":

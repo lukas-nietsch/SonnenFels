@@ -1,7 +1,8 @@
 # sonnenFels – Besonnung von Kletterfelsen (nördlicher Frankenjura)
 
-> Status: **W1 + W2 + LiDAR (L1–L6) fertig** 2026-12-12 (Karte, Zeitleiste, Dashboard mit Geländeschatten,
-> Wand-Erkennung auf LiDAR-Felsoberfläche, Horizonte für alle Konfidenzen).
+> Status: **W1 + W2 + LiDAR (L1–L6) + Wald/Höhenstufen fertig** 2026-12-12 (Karte, Zeitleiste, Dashboard
+> mit Gelände- und Waldschatten (DOM20) je Höhenstufe Wandfuß/Mitte/Oben, Wand-Erkennung auf
+> LiDAR-Felsoberfläche, Horizonte für alle Konfidenzen).
 > Nächster Schritt: W3 (Schatten-Overlay auf der Karte).
 > Beim Session-Start zuerst "Offene Fragen" und "Phasenplan" prüfen und aktualisieren.
 
@@ -62,6 +63,11 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
 - `pipeline/download_dgm.py <liste>` – paralleler, fortsetzbarer Download nach `dgm/`
   (`--check` nur prüfen, `--limit N` Test). Log: `data/download.log`,
   Fehler → `data/tiles_failed.txt`, nicht vorhandene → `data/tiles_missing_remote.txt`.
+  `--source laser` (LAZ → `lidar/`) bzw. `--source dom20` (→ `dom20/<X_Y>.tif`); Logs mit Suffix.
+- `pipeline/dom_raster.py` – DOM20 (20 cm, Bayern OpenData, Bildkorrelation, mit Bäumen/Gebäuden)
+  → `data/dom1/<X_Y>.tif` (1-m-Maximum) + `data/dom1.vrt`. Kachelliste `data/tiles_dom20.txt`
+  (Radius 500 m, 781 Kacheln, ~33 GB). URL `download1.bayernwolke.de/a/dom20/DOM/32<X_Y>_20_DOM.tif`;
+  Bildflug laut TIFF-Tag Mai/Juni 2025 (belaubt). DOM-Mesh (SLPK) verworfen.
 - `pipeline/make_reference_layer.py` – alle Felsen als `data/reference_walls.gpkg` (QGIS-editierbar)
   + `.csv` zum manuellen Eintragen der Referenz-Ausrichtungen (`wall`, `aspect`, `source`,
   `notes`; Türme: Punkt pro Wand duplizieren). Überschreibt GPKG nur mit `--force`.
@@ -88,16 +94,21 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   Bekannt: einzelne Dächer (nicht als Kl. 6 klassifiziert) und dichte Kronen rutschen durch.
 - **VRT neu bauen (Pfade relativ zur VRT!):** `cd data && gdalbuildvrt dgm1.vrt ../dgm/*.tif`.
   Pipeline-Skripte von überall aufrufbar (`python3 pipeline/walls.py`).
-- `pipeline/horizons.py` – Horizontprofil je Segment (nur Konfidenz `hoch`, `--all-confidence`
-  für alle): Beobachter = Segment-Schwerpunkt + 2 m nach außen, auf halber Wandhöhe (LiDAR) bzw.
-  Gelände + 1 m (DGM); 360 Azimute; Nah 3–300 m aus `dgm1.vrt` + LiDAR-Felstürme (±190 m, 1-m-Maximum), Fern 300–3000 m aus `data/dgm5.tif` (5 m gemittelt, per
-  gdalwarp erzeugt, Befehl im Docstring); Erdkrümmung + Refraktion. → `data/horizons.npz`
-  (uint8, v/2 − 10 °). Mit `--all-confidence`: 776 Felsen in ~80 s (14 Prozesse).
+- `pipeline/horizons.py` – Horizontprofile je Segment (nur Konfidenz `hoch`, `--all-confidence`
+  für alle): Beobachter = Segment-Schwerpunkt + 2 m nach außen in 3 Höhenstufen (Wandfuß = Gelände
+  + 2 m, Mitte = halbe Segmenthöhe, Oben = Oberkante − 2 m); 3 Varianten: 0 Gelände (`dgm1.vrt` +
+  LiDAR-Felstürme ±190 m), 1 Wald (zusätzlich `dom1.vrt` ab `DOM_MIN_D` = 25 m, undurchsichtig),
+  2 Kronendach (DOM auch < 25 m; Sonne zwischen 1 und 2 = „gefiltert“); 360 Azimute; Nah
+  3–300 m, Fern 300–3000 m aus `data/dgm5.tif` (5 m gemittelt, per gdalwarp erzeugt, Befehl im
+  Docstring); Erdkrümmung + Refraktion. → `data/horizons.npz` (`horizon[n, 3, 3, 360]` uint8,
+  v/2 − 10 °).
   Plausibilität: Horizont vor der Wand Median 3,5°, hinter der Wand 47°.
 - `pipeline/export_web.py` – `walls.gpkg` + `walls_crags.csv` + `horizons.npz` →
   `web/public/data/crags.json` (`{meta, crags}`; Felsen mit Horizont haben `sunRow`),
-  `sun_table.bin` (je Fels 36 Höhen × 72 Azimute uint8 = besonnter Flächenanteil × 200, für
-  Pin-Farben), Detail je Fels mit `h` (Base64-Horizont) je Segment. Ersetzt nur den Inhalt
+  `sun_table.bin` (je Fels × Variante 36 Höhen × 72 Azimute uint8 = besonnter Anteil × 200, Mittel
+  über Fläche und Höhenstufen; Block = sunRow·2 + Variante), Detail je Fels mit `h0` + `h` je Segment
+  (Base64, 3 Varianten × 3 Stufen × 92 Azimute im 2°-Raster ab `h0`, nur zugewandte Hälfte).
+  Pins (`sun_table.bin`) nur Varianten 0/1. Web-Daten ~39 MB. Ersetzt nur den Inhalt
   von `web/public/data` (Ordner nie löschen, sonst verliert der Vite-Server ihn).
   **Wird committet** (für GitHub Pages) – nach jedem Export mit committen.
   Alt: (Index, 813 Felsen) und `web/public/data/crags/<id>.json` (Detail: Segmente, `polar` =
@@ -105,16 +116,17 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
 - `web/` – Vite-App (Vanilla JS, Leaflet 1.9, SunCalc 2.x):
   `src/main.js` (Karte, Basiskarten, Pins, Zeitleiste, Sonnenstrahl, Segmentpfeile),
   `src/sun.js` (Berlin-Zeit unabhängig von Browser-TZ, Sonnenstand),
-  `src/panel.js` (Dashboard: Sonnenstunden, Zeitfenster, Maximum, Tageskurve mit 21.3./21.6./21.12.,
-  Jetzt-Balken Sonne/Geländeschatten/abgewandt, Polardiagramm, Horizont & Sonnenbahn,
-  Jahresverlauf), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
+  `src/panel.js` (Dashboard: Sonnenstunden, Zeitfenster, Maximum, Tabelle + Zeitstreifen je
+  Höhenstufe (Wandfuß!) inkl. Spalte „Kronendach“ (gefilterte Sonne, grün), Tageskurve mit
+  21.3./21.6./21.12., Jetzt-Balken Sonne/Kronendach/Wald-/Geländeschatten/abgewandt, Polardiagramm, Horizont (Gelände + Wald) & Sonnenbahn, Jahresverlauf inkl. Wandfuß),
+  Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
   Farbskala), `src/charts.js` (SVG-Diagramme), `src/polar.js` (SVG-Polardiagramm),
   `src/style.css` (hell/dunkel, mobil: Panel als Bottom-Sheet).
   Start: `npm --prefix web run dev` bzw. Preview-Konfig `web` in `.claude/launch.json` (Port 5173).
 - **SunCalc 2.x:** Grad statt Radiant, Azimut ab Nord im Uhrzeigersinn, Höhe bereits
   refraktionskorrigiert → keine eigene Refraktion nötig.
 - **Definitionen W2:** Sonnenstunden = Σ (besonnter Flächenanteil · Δt), also Mittel über die
-  Wandfläche; Zeitfenster = erste/letzte Zeit mit ≥ 10 % besonnt. Pins: Sonnenstand am
+  Wandfläche und die drei Höhenstufen (je Stufe auch einzeln); Zeitfenster = erste/letzte Zeit mit ≥ 10 % besonnt. Pins: Sonnenstand am
   Kartenmittelpunkt bzw. am gewählten Fels, Anteil aus `sun_table.bin` (bilinear).
 - **Wandnormale:** Wände werden für die Besonnung als **senkrecht** angenommen
   (DGM-Neigung 55–85° ist Verschmierung); Sonne vor der Wand ⇔ |Az_Sonne − Exposition| < 90°.
@@ -197,8 +209,13 @@ Sonnenstunden: 1–5-min-Schritte. SunCalc-Fehler ≈ 0,1° → < 1–2 min.
 Zeitzone Europe/Berlin inkl. Sommerzeit.
 
 ## Bekannte Grenzen
-- **Bäume/Gebäude** fehlen im DGM → Ergebnis = "Gelände-Sonne". Viele Felsen
-  stehen im Wald. Später evtl. DOM oder Laub-/Saisonfaktor.
+- **Bäume/Gebäude (Variante C, 2026-12-12):** DOM20 (belaubt, Mai/Juni 2025) ab 25 m vor der Wand
+  undurchsichtig (z. B. Wald am Gegenhang); Kronendach näher an der Wand nur als „gefilterte Sonne“
+  ausgewiesen, nicht in den Sonnenstunden. Grund: vor den meisten Wänden steht geschlossenes
+  Kronendach (~23 m, DOM ≈ LiDAR-DSM ±1 m) – undurchsichtig gerechnet hätten 74 % der Felsen am
+  21.3. < 1 h Sonne. Mit C: Median 21.3. Gelände 4,6 h / Wald 2,7 h, 21.6. 6,9 / 5,2 h, 12.12.
+  2,3 / 0,3 h. Weihersmühler Wand Dez.: Gelände 4,7 h → Wald 0,4 h (Mitte), passt zur Beobachtung
+  des Nutzers. Grenze 25 m willkürlich; Bäume > 300 m fehlen (Fernbereich nur DGM5).
 - Fernhorizont > 3–5 km ignoriert (wirkt nur Minuten bei Auf-/Untergang).
 - Felsdaten stammen vermutlich aus einer externen Datenbank → vor öffentlicher
   Veröffentlichung Nutzungsrechte klären.
@@ -263,6 +280,17 @@ mittel 188 / niedrig 86 / kein Fels 9 (DGM: 493/213/90/17). Referenz 33/43 ok, M
 Breitenberg Südwand, Ruine Leienfels, Erinnerungswand; neu > 30° daneben: Weidener Wand,
 Untere Gößweinsteiner Wände, Spieser Wand, Geckofels. Horizonte jetzt für alle Konfidenzen
 (776 Felsen); Web-Daten 20,7 MB.
+
+## Roadmap (vom Nutzer festgehalten)
+- **Variante B – durchlässiges Kronendach (später, mit Fotos):** Kronenvolumen je 1-m-Zelle
+  (Oberkante DOM20/LiDAR-DSM, Kronenansatz aus LiDAR-Höhenverteilung bzw. ~45 % der Höhe),
+  Beer-Lambert T = exp(−μ·L) entlang des Sonnenstrahls; μ kahl aus LiDAR-Lückenanteil (Feb. 2025,
+  Rasterung um Bänder „Pulse gesamt“ + Kronenansatz erweitern), μ belaubt geschätzt (~0,2–0,3 /m)
+  und **mit Hemisphären-Fotos am Wandfuß geeicht** (8–10 Felsen in verschiedenen Beständen, Juni/Juli
+  + gleiche Stellen im März; Fels, Position, Datum notieren); Laub-/Nadelbaum aus LiDAR, Phänologie
+  (Austrieb ~20.4.–10.5., Laubfall ~20.10.–10.11.). Speichern: optische Dicken τ_kahl/τ_Laub je
+  Segment/Stufe als Tabelle Azimut × Sonnenhöhe (~4–5 KB/Segment → Segmente zu Wandabschnitten
+  zusammenfassen); App rechnet T(Tag). Ersetzt dann den 25-m-Schnitt von Variante C.
 
 ## TODO (vom Nutzer festgehalten)
 - **Felserkennung deutlich verbessern** (Wand-Erkennung `pipeline/walls.py`; Schwachstellen

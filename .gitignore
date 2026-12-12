@@ -36,3 +36,8 @@ data/download_lidar.log
 data/lidar_raster/
 data/walls_dgm.gpkg
 data/walls_crags_dgm.csv
+
+# DOM20 (Oberflächenmodell 20 cm, Bayern OpenData) und 1-m-Aggregat
+dom20/
+data/dom1/
+data/download_dom20.log

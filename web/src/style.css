@@ -172,6 +172,34 @@ body.panel-open .timebar { left: calc((100vw - 392px) / 2); width: min(720px, ca
 .stack-legend { justify-content: flex-start; margin-top: 6px; }
 .legend-row .sw.st-sun, .legend-row .sw.st-terrain, .legend-row .sw.st-away { border-radius: 2px; }
 
+/* ---------------------------------------------------------------- Wald & Höhenstufen */
+.text-btn.toggle { opacity: 0.55; }
+.text-btn.toggle[aria-pressed="true"] { opacity: 1; background: #dcfce7; border-color: #86efac; color: #14532d; }
+@media (prefers-color-scheme: dark) {
+  .text-btn.toggle[aria-pressed="true"] { background: #14532d; border-color: #15803d; color: #dcfce7; }
+}
+.st-forest { background: #15803d; }
+.legend-row .sw.st-forest { border-radius: 2px; }
+.chart .forest { fill: #15803d; opacity: 0.45; }
+.legend-row .sw.forest { background: #15803d; opacity: 0.45; }
+.chart .curve.foot, .sw.line.foot { stroke: #0891b2; background: #0891b2; }
+.chart .curve.foot { stroke-width: 1.6; stroke-dasharray: 3 2; }
+.chart .strip-bg { fill: var(--bg-soft); }
+.chart .strip-canopy { fill: #84cc16; }
+.st-canopy, .legend-row .sw.st-canopy { background: #84cc16; }
+.chart .area.canopy { fill: #84cc16; opacity: 0.35; }
+.chart .curve.canopy, .sw.line.canopy { stroke: #65a30d; background: #84cc16; }
+.canopy-txt { color: #4d7c0f; font-style: normal; font-weight: 500; }
+@media (prefers-color-scheme: dark) { .canopy-txt { color: #a3e635; } }
+table.levels { width: 100%; border-collapse: collapse; font-size: 13px; margin: 2px 0 8px; }
+table.levels th { text-align: left; font-size: 11px; font-weight: 500; color: var(--muted); padding: 0 6px 3px; }
+table.levels td { padding: 4px 6px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.levels td:nth-child(2) { font-weight: 600; }
+table.levels tr.foot td { background: var(--bg-soft); }
+table.levels tr.foot td:first-child { font-weight: 600; }
+.now-levels { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.now-levels b { color: var(--fg); font-weight: 600; }
+
 /* ---------------------------------------------------------------- Mobil */
 @media (max-width: 760px) {
   .topbar { left: 8px; right: 8px; top: 8px; }
