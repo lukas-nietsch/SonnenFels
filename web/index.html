@@ -13,6 +13,7 @@
       <div class="brand">☀ sonnenFels</div>
       <input id="search" list="crag-names" placeholder="Fels suchen …" autocomplete="off" aria-label="Fels suchen" />
       <datalist id="crag-names"></datalist>
+      <button class="icon-btn info-btn" id="about-btn" aria-label="Über sonnenFels" title="Über sonnenFels">i</button>
     </div>
 
     <div class="timebar" role="group" aria-label="Datum und Uhrzeit">
@@ -26,10 +27,22 @@
         <span id="sun-info" class="sun-info"></span>
       </div>
       <div class="timebar-row">
+        <span class="row-icon" aria-hidden="true">📅</span>
+        <div class="slider-wrap">
+          <div id="day-track" class="time-track"></div>
+          <input type="range" id="day" class="range" min="0" max="364" step="1" aria-label="Tag im Jahr" />
+          <div class="month-ticks" aria-hidden="true">
+            <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+            <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+          </div>
+        </div>
+        <span id="day-label" class="time-label day-label">1. Jan</span>
+      </div>
+      <div class="timebar-row">
         <button class="play-btn" id="play" aria-label="Abspielen">▶</button>
         <div class="slider-wrap">
           <div id="time-track" class="time-track"></div>
-          <input type="range" id="time" min="0" max="1435" step="5" aria-label="Uhrzeit" />
+          <input type="range" id="time" class="range" min="0" max="1435" step="5" aria-label="Uhrzeit" />
         </div>
         <span id="time-label" class="time-label">12:00</span>
       </div>
@@ -37,6 +50,51 @@
     </div>
 
     <aside id="panel" class="panel" aria-label="Felsdetails"></aside>
+
+    <dialog id="about" class="about" aria-labelledby="about-title">
+      <header class="panel-head">
+        <h2 id="about-title">☀ sonnenFels</h2>
+        <button class="icon-btn" data-about-close aria-label="Schließen">✕</button>
+      </header>
+      <p>
+        Wann scheint die Sonne an die Kletterfelsen im nördlichen Frankenjura? Für jeden gewählten Tag und jede
+        Uhrzeit zeigt die Karte, welcher Anteil der Wand bei <b>klarem Himmel</b> besonnt ist. Ein Klick auf einen
+        Fels zeigt Sonnenstunden, Zeitfenster (auch für den <b>Wandfuß</b>), Tages- und Jahresverlauf.
+      </p>
+      <h3>Wie wird gerechnet?</h3>
+      <ul>
+        <li>Wände werden aus Laserscan-Daten (LiDAR) bzw. dem Geländemodell erkannt und in Abschnitte von
+          einigen Metern mit eigener Ausrichtung zerlegt (als senkrecht angenommen).</li>
+        <li>Für jeden Abschnitt wird in drei Höhen (Wandfuß, Mitte, Oben) der Horizont berechnet: Gelände bis 3 km,
+          Felstürme, und – mit „🌲 Wald“ – Bäume und Gebäude ab 25 m vor der Wand.</li>
+        <li>Kronendach direkt vor der Wand lässt nur gefilterte Sonne durch (Sonnenflecken) und wird getrennt
+          ausgewiesen.</li>
+        <li>Der Sonnenstand wird im Browser berechnet (Ortszeit Berlin, inkl. Sommerzeit).</li>
+      </ul>
+      <p class="hint">
+        Alles ohne Gewähr: Bewölkung, Dunst, Holzeinschlag, Überhänge und kleinräumige Wandformen fehlen, die
+        Wanderkennung ist nicht bei jedem Fels zuverlässig (siehe „Erkennung“ im Detail). Kletter- und
+        Brutzeit-Sperrungen bitte immer vor Ort bzw. bei den Kletterverbänden prüfen.
+      </p>
+      <h3>Quellcode</h3>
+      <p><a href="https://github.com/lukas-nietsch/SonnenFels" target="_blank" rel="noopener">github.com/lukas-nietsch/SonnenFels</a></p>
+      <h3>Quellen</h3>
+      <ul class="sources">
+        <li>Digitales Geländemodell DGM1, Oberflächenmodell DOM20, Laserpunkte (LiDAR), Luftbild DOP40 und
+          Geländerelief: <a href="https://geodaten.bayern.de/opengeodata/" target="_blank" rel="noopener">Bayerische
+          Vermessungsverwaltung – OpenData</a>, Lizenz
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li>
+        <li>Karten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL),
+          <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA),
+          <a href="https://basemap.de" target="_blank" rel="noopener">basemap.de</a> / BKG</li>
+        <li>Felspositionen und Sperrungen: Felsliste des Projekts (Stand 2026)</li>
+        <li>Software: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>,
+          <a href="https://github.com/mourner/suncalc" target="_blank" rel="noopener">SunCalc</a>,
+          <a href="https://github.com/hobuinc/laz-perf" target="_blank" rel="noopener">laz-perf</a>,
+          <a href="https://gdal.org" target="_blank" rel="noopener">GDAL</a>,
+          <a href="https://vitejs.dev" target="_blank" rel="noopener">Vite</a></li>
+      </ul>
+    </dialog>
 
     <script type="module" src="/src/main.js"></script>
   </body>

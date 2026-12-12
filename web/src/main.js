@@ -67,6 +67,7 @@ const ui = {
   date: $('#date'), slider: $('#time'), time: $('#time-label'), play: $('#play'),
   today: $('#today'), sunInfo: $('#sun-info'), track: $('#time-track'),
   search: $('#search'), names: $('#crag-names'), forest: $('#forest'),
+  day: $('#day'), dayLabel: $('#day-label'), dayTrack: $('#day-track'),
 };
 
 const panel = new Panel($('#panel'), { onClose: () => select(null) });
@@ -178,6 +179,31 @@ function updateTrack([lat, lon]) {
   return t;
 }
 
+// ------------------------------------------------------------------ Tage-Slider
+const DAY_MS = 86400000;
+const yearStart = (y) => Date.UTC(y, 0, 1);
+const daysInYear = (y) => (yearStart(y + 1) - yearStart(y)) / DAY_MS;
+const dayIndex = (iso) => Math.round((Date.parse(`${iso}T00:00:00Z`) - yearStart(+iso.slice(0, 4))) / DAY_MS);
+const isoFromIndex = (y, i) => new Date(yearStart(y) + i * DAY_MS).toISOString().slice(0, 10);
+const shortDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** Hintergrund des Tage-Sliders: Tageslänge über das Jahr (dunkel = kurze, hell = lange Tage). */
+let dayTrackKey = '';
+function updateDayTrack(year, [lat, lon]) {
+  const key = `${year}-${lat.toFixed(1)}-${lon.toFixed(1)}`;
+  if (key === dayTrackKey) return;
+  dayTrackKey = key;
+  const n = daysInYear(year), stops = [];
+  for (let i = 0; i <= 24; i++) {
+    const idx = Math.min(n - 1, Math.round((i / 24) * (n - 1)));
+    const t = sunTimes(isoFromIndex(year, idx), lat, lon);
+    const len = t.sunrise && t.sunset ? (t.sunset - t.sunrise) / 3600000 : 12;
+    const f = Math.max(0, Math.min(1, (len - 8) / 8.5));
+    stops.push(`color-mix(in srgb, var(--day) ${Math.round(f * 100)}%, var(--night)) ${((i / 24) * 100).toFixed(1)}%`);
+  }
+  ui.dayTrack.style.background = `linear-gradient(90deg, ${stops.join(', ')})`;
+}
+
 function update() {
   const center = refPoint();
   const date = berlinDate(state.day, state.minutes);
@@ -185,6 +211,11 @@ function update() {
   const times = updateTrack(center);
 
   ui.date.value = state.day;
+  const year = +state.day.slice(0, 4);
+  ui.day.max = daysInYear(year) - 1;
+  ui.day.value = dayIndex(state.day);
+  ui.dayLabel.textContent = shortDate(state.day);
+  updateDayTrack(year, center);
   ui.forest.setAttribute('aria-pressed', String(state.forest));
   ui.forest.title = state.forest ? 'Schatten von Gelände und Wald (DOM20)' : 'Nur Geländeschatten (ohne Bäume)';
   ui.slider.value = state.minutes;
@@ -204,6 +235,11 @@ function update() {
 
 // ------------------------------------------------------------------ Bedienung
 ui.slider.addEventListener('input', () => { state.minutes = +ui.slider.value; update(); });
+ui.day.addEventListener('input', () => { state.day = isoFromIndex(+state.day.slice(0, 4), +ui.day.value); update(); });
+const about = $('#about');
+$('#about-btn').addEventListener('click', () => about.showModal());
+about.querySelector('[data-about-close]').addEventListener('click', () => about.close());
+about.addEventListener('click', (e) => { if (e.target === about) about.close(); });   // Klick auf den Hintergrund
 ui.date.addEventListener('change', () => { if (ui.date.value) { state.day = ui.date.value; update(); } });
 ui.today.addEventListener('click', () => {
   state.day = berlinToday();
@@ -249,6 +285,6 @@ ui.play.addEventListener('click', () => {
   if (state.playing) requestAnimationFrame(tick);
 });
 map.on('moveend', () => { if (!state.selected) update(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.selected) select(null); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.selected && !about.open) select(null); });
 
 loadCrags().then(update);

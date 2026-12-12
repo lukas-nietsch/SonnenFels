@@ -119,7 +119,9 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   `src/panel.js` (Dashboard: Sonnenstunden, Zeitfenster, Maximum, Tabelle + Zeitstreifen je
   Höhenstufe (Wandfuß!) inkl. Spalte „Kronendach“ (gefilterte Sonne, grün), Tageskurve mit
   21.3./21.6./21.12., Jetzt-Balken Sonne/Kronendach/Wald-/Geländeschatten/abgewandt, Polardiagramm, Horizont (Gelände + Wald) & Sonnenbahn, Jahresverlauf inkl. Wandfuß),
-  Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
+  Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an),
+  Tage-Slider (Spur = Tageslänge) unter dem Datum, Info-Dialog „i“ (Beschreibung, GitHub, Quellen;
+  Quelle der Felsliste noch unklar → nur „Felsliste des Projekts“), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
   Farbskala), `src/charts.js` (SVG-Diagramme), `src/polar.js` (SVG-Polardiagramm),
   `src/style.css` (hell/dunkel, mobil: Panel als Bottom-Sheet).
   Start: `npm --prefix web run dev` bzw. Preview-Konfig `web` in `.claude/launch.json` (Port 5173).
