@@ -1,0 +1,814 @@
+﻿id,name,longitude,latitude,marker,climbingArea,caption,currentlyBlockedBool
+1738,Hetzendorfer Wand,11.41441235939,49.671686084838,pin,5323,Status: Nicht gesperrt,false
+1739,Schimmelecke (Klausberger Wand),11.42444038,49.65132904,pin,5323,Status: Nicht gesperrt,false
+1740,Plecher Wand und Turm,11.46148968,49.64694977,pin,5323,Status: Nicht gesperrt,false
+1741,Spieser Felsen (Schloßberg),11.4009304,49.63967133,pin,5323,Status: Nicht gesperrt,false
+1742,Spieser Wand,11.40861988,49.63679886,pin,5323,Status: Nicht gesperrt,false
+1744,Hohe Reute,11.40913963,49.63410187,pin,5323,Status: Nicht gesperrt,false
+1745,Illafelder Wand (Illafels),11.4270401,49.61907959,pin-blocked,5323,Status: Gesperrt,true
+1746,Ruine Riegelstein,11.42335987,49.63650131,pin,5323,Status: Nicht gesperrt,false
+1747,Leonhardswand,11.41096973,49.63594818,pin,5323,Status: Nicht gesperrt,false
+1748,Leonhardsturm und -riss,11.41108036,49.63600922,pin,5323,Status: Nicht gesperrt,false
+1749,Kanzelwand,11.41222954,49.63555908,pin,5323,Status: Nicht gesperrt,false
+1750,Schöne Aussicht (Höllenstein),11.45775986,49.64390945,pin,5323,Status: Nicht gesperrt,false
+1751,Vogler Ged.-Wand,11.41186047,49.63531876,pin,5323,Status: Nicht gesperrt,false
+1752,Plecher Klippen (Fleischhöhle),11.48114967,49.65161133,pin,5323,Status: Nicht gesperrt,false
+1753,Hetzendorfer Felsengnom (Laughparade),11.41627979,49.66976166,pin,5323,Status: Nicht gesperrt,false
+1792,Mostvieler Talwand,11.246114415969,49.720825176026,pin,5323,Status: Nicht gesperrt,false
+1793,Mostvieler Talwand Nebenfels,11.245972074875,49.72128275397,pin-blocked,5323,Status: Gesperrt,true
+1794,Erlanger Felsentor,11.2467,49.71905,pin,5323,Status: Nicht gesperrt,false
+1795,Radan Svec Gedächtniswand,11.24892,49.7126,pin,5323,Status: Nicht gesperrt,false
+1796,Enteignungswand (Aristokratentod),11.22229,49.72557,pin,5323,Status: Nicht gesperrt,false
+1797,Leutenbacher Kreuzfels,11.18277,49.70893,pin,5323,Status: Nicht gesperrt,false
+1798,Mittlerer Westen,11.24425,49.7237,pin,5323,Status: Nicht gesperrt,false
+1799,Schweinthaler Wand (Herzfels),11.24229,49.72396,pin,5323,Status: Nicht gesperrt,false
+1800,Jakl Kilian Ged.-Wand (Schlehenwand),11.25717,49.72163,pin,5323,Status: Nicht gesperrt,false
+1801,Schlehenmühler Wand,11.25787,49.72382,pin,5323,Status: Nicht gesperrt,false
+1802,Schlehenmühler Nebenwand,11.2569,49.72417,pin,5323,Status: Nicht gesperrt,false
+1803,Hängender Block,11.25236,49.73089,pin,5323,Status: Nicht gesperrt,false
+1804,Rodenstein (Walberla),11.156446204528,49.713590723228,pin,5323,Status: Nicht gesperrt,false
+1805,Spitzenstein,11.26805,49.7318,pin,5323,Status: Nicht gesperrt,false
+1806,Hutzelturm,11.22381,49.72361,pin,5323,Status: Nicht gesperrt,false
+1807,Lochturm,11.2677,49.73877,pin,5323,Status: Nicht gesperrt,false
+1808,Angerstein,11.26389,49.73847,pin,5323,Status: Nicht gesperrt,false
+1809,Kleiner Spitzenstein,11.26383,49.73063,pin,5323,Status: Nicht gesperrt,false
+1815,Ruine Leienfels,11.369349844717,49.709168192435,pin,5323,Status: Nicht gesperrt,false
+1816,Zehnerstein (linker u. rechter Teil),11.3036,49.6874,pin,5323,Status: Nicht gesperrt,false
+1817,Wolfsberger Grotte,11.313909056358,49.685805716814,pin,5323,Status: Nicht gesperrt,false
+1818,Burgruine Wolfsberg,11.3132,49.6884,pin,5323,Status: Nicht gesperrt,false
+1819,Wolfsberger Block,11.315,49.6868,pin,5323,Status: Nicht gesperrt,false
+1820,Alitzstein,11.31988,49.82084,pin,235,Status: Nicht gesperrt,false
+1821,Andeltodrom,11.33024,49.85426,pin,235,Status: Nicht gesperrt,false
+1822,Anderland,11.29048,49.81612,pin,235,Status: Nicht gesperrt,false
+1823,Aufseßtal Südwand,11.28874,49.81644,pin,235,Status: Nicht gesperrt,false
+1824,Bandstein & Torbogen,11.31064,49.81981,pin,235,Status: Nicht gesperrt,false
+1825,Berglerturm,11.29324,49.81618,pin,235,Status: Nicht gesperrt,false
+1826,Bayreuther Riss,11.32345,49.8216,pin,235,Status: Nicht gesperrt,false
+1827,Blechfass,11.301,49.81403,pin,235,Status: Nicht gesperrt,false
+1828,Clubbwall,11.33057,49.85139,pin-blocked,235,Status: Gesperrt,true
+1829,Brüderwand,11.30676,49.7779,pin,235,Status: Nicht gesperrt,false
+1830,Dooser Wand,11.332095488439,49.829465974226,pin,235,Status: Nicht gesperrt,false
+1831,Eibenwände,11.33735,49.77351,pin,5323,Status: Nicht gesperrt,false
+1832,Emporwand,11.33185,49.7695,pin,5323,Status: Nicht gesperrt,false
+1833,Fehensteine,11.33842,49.77421,pin,5323,Status: Nicht gesperrt,false
+1834,Fischer-Schneider Gedächtniswand,11.321531682835,49.820993248882,pin,235,Status: Nicht gesperrt,false
+1835,Frankenstüble,11.334836880951,49.87692069273,pin,235,Status: Nicht gesperrt,false
+1836,Freistein,11.34948,49.84085,pin,235,Status: Nicht gesperrt,false
+1837,Freudenhaus (Aalkorber Wände),11.33824,49.87561,pin-blocked,235,Status: Gesperrt,true
+1838,Geckofels,11.33719,49.87502,pin-blocked,235,Status: Gesperrt,true
+1839,Gockerlwand,11.331316547274,49.832019951267,pin,235,Status: Nicht gesperrt,false
+1840,Große Welle,11.33168,49.82957,pin,235,Status: Nicht gesperrt,false
+1841,Hacke Gedächtniswand,11.31771,49.82086,pin,235,Status: Nicht gesperrt,false
+1842,Harry Potter Wand,11.33152,49.85093,pin,235,Status: Nicht gesperrt,false
+1843,Headwall,11.32697,49.82692,pin,235,Status: Nicht gesperrt,false
+1844,Höllenstein,11.28664,49.81759,pin,235,Status: Nicht gesperrt,false
+1845,Jungfernriss,11.331121531284,49.83125920098,pin,235,Status: Nicht gesperrt,false
+1846,Kajakwand,11.29295,49.81046,pin,235,Status: Nicht gesperrt,false
+1847,Kammer,11.28344,49.79291,pin,235,Status: Nicht gesperrt,false
+1848,Kindergarten,11.35024,49.84221,pin,235,Status: Nicht gesperrt,false
+1849,Kleine Welle,11.333756238347,49.831599601637,pin,235,Status: Nicht gesperrt,false
+1850,Leygoff Gedächtniswand,11.29863,49.78601,pin,235,Status: Nicht gesperrt,false
+1851,Leykauf Gedächtniswand,11.31164,49.81693,pin,235,Status: Nicht gesperrt,false
+1852,Loreley,11.33999,49.8745,pin,235,Status: Nicht gesperrt,false
+1853,Mader Gedächtniswand,11.337381693115,49.8765558518,pin,235,Status: Nicht gesperrt,false
+1854,Mariandel Wand,11.32645,49.82125,pin,235,Status: Nicht gesperrt,false
+1855,Martinswand,11.32834,49.76834,pin,5323,Status: Nicht gesperrt,false
+1856,Megalumania,11.29992,49.81362,pin,235,Status: Nicht gesperrt,false
+1857,Mobby Dick,11.35007,49.8415,pin,235,Status: Nicht gesperrt,false
+1858,Moritzer Turm,11.31022,49.78175,pin,235,Status: Nicht gesperrt,false
+1859,Neppwand,11.2946,49.8147,pin,235,Status: Nicht gesperrt,false
+1860,Nankendorfer Block,11.33935,49.86647,pin,235,Status: Nicht gesperrt,false
+1861,Napoleon,11.33148,49.76938,pin,5323,Status: Nicht gesperrt,false
+1862,Eigerwand,11.30276,49.81497,pin,235,Status: Nicht gesperrt,false
+1863,Zwergenschloss,11.30929,49.82259,pin-blocked,235,Status: Gesperrt,true
+1864,Obere Gößweinsteiner Wand,11.32896,49.76847,pin,5323,Status: Nicht gesperrt,false
+1865,Ponderosa,11.339137664032,49.874193415016,pin,235,Status: Nicht gesperrt,false
+1866,Pulverfass,11.34195,49.83398,pin,235,Status: Nicht gesperrt,false
+1867,Quackenschloss,11.28795,49.7883,pin,235,Status: Nicht gesperrt,false
+1868,Rabenecker Wand + Mariandl Wand,11.32582,49.82026,pin-blocked,235,Status: Gesperrt,true
+1869,Räuberburg,11.30971,49.78144,pin,235,Status: Nicht gesperrt,false
+1870,Rhinozeros,11.30826,49.77774,pin,235,Status: Nicht gesperrt,false
+1871,Rubertuswand,11.336401253967,49.876574281986,pin,235,Status: Nicht gesperrt,false
+1872,Schlagerturm,11.30822,49.7773,pin,235,Status: Nicht gesperrt,false
+1873,Schlumpfendorf,11.33807,49.84985,pin,235,Status: Nicht gesperrt,false
+1874,Schrollwand,11.321457471058,49.819117863196,pin,235,Status: Nicht gesperrt,false
+1875,Schwalbenstein,11.32789,49.76899,pin,5323,Status: Nicht gesperrt,false
+1876,Schwarze Wand,11.31028,49.81825,pin,235,Status: Nicht gesperrt,false
+1877,Schwesterwand,11.30794,49.77814,pin,235,Status: Nicht gesperrt,false
+1878,Sonnenwendwand (Sonnwendwand),11.30268,49.8114,pin,235,Status: Nicht gesperrt,false
+1879,Sonnenwendstein & Plankenstein,11.34462,49.89357,pin,235,Status: Nicht gesperrt,false
+1880,Spaßwand,11.33553,49.87676,pin,235,Status: Nicht gesperrt,false
+1881,Stille Aussicht,11.308115,49.778302,pin,235,Status: Nicht gesperrt,false
+1882,Terrarium,11.3282,49.85136,pin,235,Status: Nicht gesperrt,false
+1883,Treusteiner Wand,11.32383,49.8218,pin,235,Status: Nicht gesperrt,false
+1884,Waischenfelder Turm,11.36475,49.84494,pin,235,Status: Nicht gesperrt,false
+1885,Untere Gößweinsteiner Wände,11.32979,49.76865,pin,5323,Status: Nicht gesperrt,false
+1886,"Werner Brösel Wand, Brösel Ged. Wand",11.29411,49.81541,pin,235,Status: Nicht gesperrt,false
+1887,Zellwand,11.32872,49.85118,pin,235,Status: Nicht gesperrt,false
+1893,Galawand,11.29754,49.80642,pin,235,Status: Nicht gesperrt,false
+1894,Mittagsleite,11.29727,49.80468,pin,235,Status: Nicht gesperrt,false
+1895,Morgenleite,11.29879,49.80436,pin,235,Status: Nicht gesperrt,false
+1896,Abendleite,11.30187,49.80235,pin,235,Status: Nicht gesperrt,false
+1897,Jubiläumswand,11.30211,49.8035,pin,235,Status: Nicht gesperrt,false
+1898,Schottersmühler Wand,11.30316,49.80204,pin,235,Status: Nicht gesperrt,false
+1899,Obere Dohlenwand,11.29307,49.80518,pin-blocked,235,Status: Gesperrt,true
+1900,Altherrenwand,11.294,49.80412,pin,235,Status: Nicht gesperrt,false
+1901,Obere Riesenburgwand,11.29597,49.80402,pin,235,Status: Nicht gesperrt,false
+1902,Riesenburg,11.29722,49.80254,pin,235,Status: Nicht gesperrt,false
+1903,Wintergarten,11.31007,49.80092,pin,235,Status: Nicht gesperrt,false
+1904,Wolkensteiner Wand,11.30263,49.80062,pin-blocked,235,Status: Gesperrt,true
+1905,Wiesentfels,11.32621,49.78308,pin,235,Status: Nicht gesperrt,false
+1906,Schiefer Tod,11.29959,49.80215,pin,235,Status: Nicht gesperrt,false
+1907,Walter Schell Gedächtniswand,11.32634,49.7828,pin,235,Status: Nicht gesperrt,false
+1908,Aschenbrenner Gedächtniswand,11.32668,49.78146,pin,235,Status: Nicht gesperrt,false
+1909,Frankenzirkus,11.32069,49.7877,pin,235,Status: Nicht gesperrt,false
+1910,Bohrinsel,11.32091,49.78755,pin,235,Status: Nicht gesperrt,false
+1911,Schottertaler Turm,11.31916,49.79127,pin,235,Status: Nicht gesperrt,false
+1912,Schottertaler Wand,11.319461456164,49.792000241256,pin,235,Status: Nicht gesperrt,false
+1913,Kathedrale,11.317659011706,49.794546689909,pin-blocked,235,Status: Gesperrt,true
+1914,Karwendelturm,11.31974,49.79284,pin,235,Status: Nicht gesperrt,false
+1915,Jonny Cash Wand (Wiesentblick),11.318724159785,49.794255481399,pin,235,Status: Nicht gesperrt,false
+1916,Affentheater,11.315298667773,49.792702086282,pin,235,Status: Nicht gesperrt,false
+1917,Magdalenenwand,11.310828646054,49.798290285797,pin,235,Status: Nicht gesperrt,false
+1918,Kalte Wand,11.3082537254,49.797791664924,pin,235,Status: Nicht gesperrt,false
+1919,Gelber Turm,11.30985,49.79881,pin,235,Status: Nicht gesperrt,false
+1920,Graue Wand,11.2748,49.7935,pin,235,Status: Nicht gesperrt,false
+1921,Vergessene Wand,11.27562,49.79338,pin,235,Status: Nicht gesperrt,false
+1922,Hinkelsteine,11.30597,49.77428,pin,235,Status: Nicht gesperrt,false
+1923,Langer Johann,11.30517,49.77391,pin,235,Status: Nicht gesperrt,false
+1924,Kolumbuswand,11.30128,49.77245,pin,235,Status: Nicht gesperrt,false
+1925,Wolkenkuckucksheim,11.30325,49.77207,pin,235,Status: Nicht gesperrt,false
+1926,Fritz Teifel Gedächtniswand,11.29581,49.77379,pin,235,Status: Nicht gesperrt,false
+1927,Sachsenmühler Südwand,11.30439,49.77671,pin,235,Status: Nicht gesperrt,false
+1928,Forchheimer Hauswand,11.32955,49.77282,pin,5323,Status: Nicht gesperrt,false
+1929,Lorenzturm,11.33008,49.77262,pin,5323,Status: Nicht gesperrt,false
+1930,Stempfermühler Wand,11.32767,49.77077,pin,5323,Status: Nicht gesperrt,false
+1931,Weiße Wand,11.32367,49.77172,pin,235,Status: Nicht gesperrt,false
+1932,Behringer Gedächtniswand,11.32435,49.77158,pin-blocked,235,Status: Gesperrt,true
+1933,Fallendes Laub,11.32846,49.77083,pin,5323,Status: Nicht gesperrt,false
+1934,Sachsenturm,11.32198,49.77232,pin-blocked,235,Status: Gesperrt,true
+1935,Anna Fritz Gedächntiswand,11.31807,49.77154,pin-blocked,235,Status: Gesperrt,true
+1936,Norisbabawand,11.32197,49.77211,pin-blocked,235,Status: Gesperrt,true
+1937,Knochenwand,11.31418,49.77175,pin,235,Status: Nicht gesperrt,false
+1938,Hammerwerk,11.30817,49.77262,pin,235,Status: Nicht gesperrt,false
+1939,Steinbogen,11.31126,49.77054,pin,235,Status: Nicht gesperrt,false
+1940,Streugut,11.31213,49.76949,pin,235,Status: Nicht gesperrt,false
+1941,Leutzdorfer Wand,11.31577,49.76841,pin,235,Status: Nicht gesperrt,false
+1942,Sachsenmühler Zacke,11.31511,49.76712,pin,235,Status: Nicht gesperrt,false
+1943,Vanquish,11.29247,49.78097,pin,235,Status: Nicht gesperrt,false
+1944,"Heinrichsgrotte (Heidenkirche, Punta Civetta)",11.29377,49.77425,pin-blocked,235,Status: Gesperrt,true
+1945,Hanni Kerschbaum Gedächtniswand,11.28468,49.78434,pin,235,Status: Nicht gesperrt,false
+1946,Moosiger Turm & Grünbauer Ged. Wand,11.29463,49.8042,pin,235,Status: Nicht gesperrt,false
+1947,Schlosserei,11.29181,49.77586,pin,235,Status: Nicht gesperrt,false
+1948,Schlossbergwand,11.291718690172,49.77491024091,pin,235,Status: Nicht gesperrt,false
+1949,Schlossbergzwilling,11.29275,49.77469,pin,235,Status: Nicht gesperrt,false
+1950,Kolosseum,11.27969,49.78359,pin,235,Status: Nicht gesperrt,false
+1951,Schlosszwergwand,11.29163,49.77623,pin,235,Status: Nicht gesperrt,false
+1952,Dohlenwand,11.29442,49.80486,pin-blocked,235,Status: Gesperrt,true
+1964,Dornröschenwand,11.34702,49.78269,pin,5323,Status: Nicht gesperrt,false
+1965,Märchenwand,11.3456,49.78218,pin,5323,Status: Nicht gesperrt,false
+1966,Schonunger Wand,11.35072,49.78402,pin,5323,Status: Nicht gesperrt,false
+1967,Wallfahrt,11.35485,49.78407,pin,5323,Status: Nicht gesperrt,false
+1968,Eliade,11.3562,49.7914,pin,5323,Status: Nicht gesperrt,false
+1969,Christinenwand,11.36112,49.78373,pin,5323,Status: Nicht gesperrt,false
+1970,Tüchersfelder Wand,11.36386,49.78481,pin,5323,Status: Nicht gesperrt,false
+1971,Toni Rockstroh Gedächtniswand (Hutzler Wand),11.373596079642,49.779619171916,pin-blocked,5323,Status: Gesperrt,true
+1972,Mäusewand,11.37724,49.77652,pin,5323,Status: Nicht gesperrt,false
+1973,Schlossbergturm,11.378003664923,49.776532837206,pin,5323,Status: Nicht gesperrt,false
+1974,Erinnerungswand,11.385447268555,49.77731323507,pin,5323,Status: Nicht gesperrt,false
+1975,Teufelskrallenturm,11.38417,49.77827,pin,5323,Status: Nicht gesperrt,false
+1976,Frankenjoggerturm,11.38369,49.77852,pin,5323,Status: Nicht gesperrt,false
+1977,Piazwand,11.38297,49.77889,pin,5323,Status: Nicht gesperrt,false
+1978,Püttlacher Wand,11.381847469957,49.779219490545,pin,5323,Status: Nicht gesperrt,false
+1979,Weidener Wand,11.386077547395,49.777056184227,pin,5323,Status: Nicht gesperrt,false
+1980,Trockauer Wand,11.388703527134,49.775728682307,pin,5323,Status: Nicht gesperrt,false
+1981,Bärenschluchtwände,11.38769,49.77802,pin,5323,Status: Nicht gesperrt,false
+1982,Kleine Bärenschlucht,11.387258611131,49.77894829436,pin,5323,Status: Nicht gesperrt,false
+1983,Universum & Nebenfels,11.39587,49.77694,pin,5323,Status: Nicht gesperrt,false
+1984,Ringler Wand,11.379704385771,49.779989751539,pin,5323,Status: Nicht gesperrt,false
+1985,Planetarium,11.34573,49.78466,pin,5323,Status: Nicht gesperrt,false
+1986,Amerikanische Botschaft,11.33935,49.78338,pin-blocked,5323,Status: Gesperrt,true
+1987,Weißes Haus,11.34238,49.78292,pin,5323,Status: Nicht gesperrt,false
+1988,Geißleinwand,11.3499,49.78518,pin,5323,Status: Nicht gesperrt,false
+1989,Rammstein,11.346731513572,49.78442678396,pin,5323,Status: Nicht gesperrt,false
+1990,Wolfsberger Wand,11.3216,49.6883,pin,5323,Status: Nicht gesperrt,false
+1991,Hartelstein,11.320891825154,49.69001966346,pin,5323,Status: Nicht gesperrt,false
+1992,Zauberberg,11.328641424284,49.69105517525,pin,5323,Status: Nicht gesperrt,false
+1993,Richard-Wagner-Fels,11.326541909365,49.690237306299,pin,5323,Status: Nicht gesperrt,false
+1994,Dönerbude (Leienfelser Turm),11.3698,49.7051,pin,5323,Status: Nicht gesperrt,false
+2001,Püttlachkamin,11.38485,49.77813,pin,5323,Status: Nicht gesperrt,false
+2002,Leienfelser Block,11.3727,49.7055,pin,5323,Status: Nicht gesperrt,false
+2019,Reichelsmühler Wand,11.32747125565,49.693629668977,pin,5323,Status: Nicht gesperrt,false
+2135,Graischer Bleisteinwände,11.377,49.7137,pin,5323,Status: Nicht gesperrt,false
+2136,Bleisteine,11.33331,49.6892,pin,5323,Status: Nicht gesperrt,false
+2137,Rechte Graischer Bleisteinwand,11.378119630753,49.713417327958,pin-blocked,5323,Status: Gesperrt,true
+2141,Münchser Wand,11.375698554028,49.677033473853,pin,5323,Status: Nicht gesperrt,false
+2142,Langer Berg Wände 2 - Steingarten,11.3723,49.6803,pin-blocked,5323,Status: Gesperrt,true
+2143,Langer Berg Wände 1,11.373,49.6798,pin,5323,Status: Nicht gesperrt,false
+2144,Langer Berg Wände 3 - Steingarten,11.370569183065,49.681604423755,pin-blocked,5323,Status: Gesperrt,true
+2145,Stierberger Gemsenwand,11.3791,49.6762,pin,5323,Status: Nicht gesperrt,false
+2146,Käferstein,11.376256637469,49.677507431119,pin,5323,Status: Nicht gesperrt,false
+2164,Waldcafé,11.42192,49.76933,pin,5323,Status: Nicht gesperrt,false
+2165,Trautner Gedächtniswand,11.42002,49.76931,pin,5323,Status: Nicht gesperrt,false
+2166,Riedl Ged.-Wand,11.42656,49.76854,pin,5323,Status: Nicht gesperrt,false
+2167,Pottensteiner Wand,11.41361,49.77105,pin,5323,Status: Nicht gesperrt,false
+2168,Schda Schdum (Bärnfelswände),11.344,49.7134,pin,5323,Status: Nicht gesperrt,false
+2169,Rechte Reibertsbergwand,11.3458,49.7218,pin,5323,Status: Nicht gesperrt,false
+2171,Linke Reibertsbergwand,11.3468,49.7211,pin,5323,Status: Nicht gesperrt,false
+2172,Herzwand,11.3562,49.7047,pin,5323,Status: Nicht gesperrt,false
+2173,Kascholong,11.349520025584,49.703203272074,pin,5323,Status: Nicht gesperrt,false
+2174,Pitztaler Wand,11.3673,49.7008,pin,5323,Status: Nicht gesperrt,false
+2175,Wolfstein,11.3545,49.7174,pin,5323,Status: Nicht gesperrt,false
+2176,Neudorf,11.3551,49.6917,pin,5323,Status: Nicht gesperrt,false
+2177,Ochsenbrand,11.3517,49.679,pin,5323,Status: Nicht gesperrt,false
+2178,Daggi Wöhrl Ged.-Wand + Allersdorfer Wand,11.3405,49.7364,pin,5323,Status: Nicht gesperrt,false
+2179,Endorama,11.3145,49.702,pin,5323,Status: Nicht gesperrt,false
+2180,Wappenwände,11.3362,49.7345,pin,5323,Status: Nicht gesperrt,false
+2181,Pressnockwände,11.34,49.7304,pin,5323,Status: Nicht gesperrt,false
+2182,Soranger Wand,11.366678996424,49.721472755824,pin-blocked,5323,Status: Gesperrt,true
+2183,Almoser Wand,11.350758407648,49.669068055999,pin,5323,Status: Nicht gesperrt,false
+2184,Bitzenstein,11.3287,49.6668,pin,5323,Status: Nicht gesperrt,false
+2185,Stumpfelestein,11.3335,49.6664,pin,5323,Status: Nicht gesperrt,false
+2186,Hexenküche,11.3331,49.6643,pin,5323,Status: Nicht gesperrt,false
+2187,Drei Zinnen,11.2912,49.672,pin,5323,Status: Nicht gesperrt,false
+2188,Grüne Hölle (Franzosenstein),11.3047,49.7012,pin,5323,Status: Nicht gesperrt,false
+2189,Klagemauer,11.3011,49.6963,pin,5323,Status: Nicht gesperrt,false
+2190,Signalstein + Duplo,11.3017,49.6961,pin,5323,Status: Nicht gesperrt,false
+2191,Golem,11.2966,49.6914,pin,5323,Status: Nicht gesperrt,false
+2192,Nagelstudio,11.301289352912,49.696593925859,pin,5323,Status: Nicht gesperrt,false
+2193,Z-Bau,11.2854,49.709,pin,5323,Status: Nicht gesperrt,false
+2194,Obi Sektion,11.288,49.7103,pin,5323,Status: Nicht gesperrt,false
+2195,Affalterthaler Turm + Vogelherdwand,11.2873,49.7076,pin,5323,Status: Nicht gesperrt,false
+2196,Graischer Nadel,11.38,49.7102,pin,5323,Status: Nicht gesperrt,false
+2197,Graischenstein,11.3838,49.7116,pin,5323,Status: Nicht gesperrt,false
+2198,Prodigywand,11.3301,49.6865,pin,5323,Status: Nicht gesperrt,false
+2228,Stierberger Nordwand,11.3803,49.676,pin,5323,Status: Nicht gesperrt,false
+2229,Stierberger Wand,11.3875,49.6777,pin,5323,Status: Nicht gesperrt,false
+2230,Kleiner Wasserstein,11.400056412398,49.68119887044,pin,5323,Status: Nicht gesperrt,false
+2231,Betzensteiner Sportkletterwand,11.4094,49.6805,pin,5323,Status: Nicht gesperrt,false
+2232,Parkplatzwand,11.4067,49.6846,pin,5323,Status: Nicht gesperrt,false
+2233,Vergessene Welt,11.4132,49.6939,pin,5323,Status: Nicht gesperrt,false
+2234,Leupoldsteiner Wand,11.390260925197,49.692679525239,pin,5323,Status: Nicht gesperrt,false
+2235,Leupoldsteiner Wand -Nebenmassiv,11.3909,49.6929,pin,5323,Status: Nicht gesperrt,false
+2236,Dreistaffelfels,11.4141,49.6766,pin,5323,Status: Nicht gesperrt,false
+2237,Ittlinger Wand,11.3827,49.6571,pin,5323,Status: Nicht gesperrt,false
+2238,Hühnersteinwand,11.3957,49.657,pin,5323,Status: Nicht gesperrt,false
+2239,Ittlinger Fels (Schiepfenstein),11.3898,49.6306,pin,5323,Status: Nicht gesperrt,false
+2240,Amphitheater,11.425381949104,49.751993158532,pin,5323,Status: Nicht gesperrt,false
+2241,Egloffsteiner Felsentor,11.255026066621,49.704724876537,pin,5323,Status: Nicht gesperrt,false
+2242,Dromedar,11.4254,49.7537,pin,5323,Status: Nicht gesperrt,false
+2243,Schüttersmühler Wand,11.426382195229,49.752697596001,pin,5323,Status: Nicht gesperrt,false
+2244,Terra Australis oberer Teil,11.427,49.749,pin,5323,Status: Nicht gesperrt,false
+2245,Terra Australis -linker und rechte Teil-,11.426270470695,49.749389053666,pin,5323,Status: Nicht gesperrt,false
+2246,Bärenstein,11.3322,49.7632,pin,5323,Status: Nicht gesperrt,false
+2247,Gernerfels,11.3361,49.7681,pin-blocked,5323,Status: Gesperrt,true
+2248,Wickenstein,11.3355,49.7678,pin,5323,Status: Nicht gesperrt,false
+2249,Silvesterfels + Nice Guy Wändchen,11.3466,49.7674,pin,5323,Status: Nicht gesperrt,false
+2250,Föhrenstein,11.3557,49.7411,pin,5323,Status: Nicht gesperrt,false
+2251,Breitenberg Aussichtsfels & Oma-Eichler-Wand,11.3482,49.769,pin-blocked,5323,Status: Gesperrt,true
+2253,Breitenberg Nordwand,11.34901817232,49.769106950439,pin,5323,Status: Nicht gesperrt,false
+2254,Breitenberg Südwand,11.348924733739,49.766410752279,pin,5323,Status: Nicht gesperrt,false
+2255,Fellner Dolinenwand,11.349527591495,49.766556515926,pin,5323,Status: Nicht gesperrt,false
+2256,Hintere Stadelhofener Wand,11.3477,49.7555,pin,5323,Status: Nicht gesperrt,false
+2257,Vordere Stadelhofener Wand,11.3479,49.755,pin,5323,Status: Nicht gesperrt,false
+2258,Lustige Wand,11.3471,49.7603,pin,5323,Status: Nicht gesperrt,false
+2259,Stadelhofener Dunkelkammer,11.3516,49.7541,pin,5323,Status: Nicht gesperrt,false
+2260,Prügeldorfer Turm,11.3534,49.7524,pin,5323,Status: Nicht gesperrt,false
+2263,Frauenstein,11.3499,49.7486,pin,5323,Status: Nicht gesperrt,false
+2264,Herbstwand,11.353944640977,49.754387552424,pin-blocked,5323,Status: Gesperrt,true
+2269,Förstelsteinkette,11.3476,49.7473,pin,5323,Status: Nicht gesperrt,false
+2278,Fertinger Ged.-Wand,11.3467,49.7454,pin,5323,Status: Nicht gesperrt,false
+2280,Venga Wand,11.4016,49.7736,pin,5323,Status: Nicht gesperrt,false
+2281,Wasserstein,11.3543,49.7428,pin,5323,Status: Nicht gesperrt,false
+2282,Elfenwelt Patsy,11.3219,49.7464,pin,5323,Status: Nicht gesperrt,false
+2283,Urspringer Wand (Sperberfels),11.2335,49.7548,pin-blocked,5323,Status: Gesperrt,true
+2284,Wilhelmsfels (Egloffsteiner Wand),11.255629298323,49.704034522769,pin,5323,Status: Nicht gesperrt,false
+2288,Lindenstein,11.3426,49.7426,pin,5323,Status: Nicht gesperrt,false
+2303,Brotzeitwand,11.41644,49.77166,pin,5323,Status: Nicht gesperrt,false
+2304,Hohe Nase,11.44457,49.76624,pin-blocked,5323,Status: Gesperrt,true
+2305,Glawewand,11.43476,49.76942,pin,5323,Status: Nicht gesperrt,false
+2306,Predigtstuhl,11.433086037809,49.770124484626,pin,5323,Status: Nicht gesperrt,false
+2307,Adamsfels,11.427668015307,49.770368525374,pin,5323,Status: Nicht gesperrt,false
+2308,Trierer Wand,11.43387,49.76656,pin,5323,Status: Nicht gesperrt,false
+2309,Totentaler Wand,11.42049,49.7835,pin,5323,Status: Nicht gesperrt,false
+2310,Jules Verne Wand,11.419160503207,49.781888123086,pin,5323,Status: Nicht gesperrt,false
+2311,Edelsteine,11.4414,49.73755,pin,5323,Status: Nicht gesperrt,false
+2312,Neue Heimat,11.42086,49.78085,pin,5323,Status: Nicht gesperrt,false
+2313,Winterleite,11.448,49.73288,pin-blocked,5323,Status: Gesperrt,true
+2320,Bleisteinwand,11.4381,49.76582,pin,5323,Status: Nicht gesperrt,false
+2321,Schöfflblock,11.42396,49.77936,pin,5323,Status: Nicht gesperrt,false
+2322,UFA-Palast,11.44664,49.76335,pin,5323,Status: Nicht gesperrt,false
+2323,Solarium,11.44622,49.76363,pin,5323,Status: Nicht gesperrt,false
+2324,Zerplatztes Alien,11.45182,49.76392,pin,5323,Status: Nicht gesperrt,false
+2325,Orakel,11.44128,49.74532,pin,5323,Status: Nicht gesperrt,false
+2327,Dohlenloch,11.41451,49.76962,pin,5323,Status: Nicht gesperrt,false
+2328,Elfenwelt Fuchsbau,11.31891,49.74487,pin,5323,Status: Nicht gesperrt,false
+2329,Röthelfels,11.24592,49.74735,pin,5323,Status: Nicht gesperrt,false
+2331,Mostvieler Kletterblock,11.26934,49.71217,pin,5323,Status: Nicht gesperrt,false
+2332,Stubaier Wand + Affaltertaler Spitze,11.261250127786,49.71221098483,pin,5323,Status: Nicht gesperrt,false
+2333,Unentwegtenwand,11.2605,49.71239,pin,5323,Status: Nicht gesperrt,false
+2334,Marientaler Wände,11.41577,49.77578,pin,5323,Status: Nicht gesperrt,false
+2335,Mostvieler Klettergarten,11.259597431212,49.713351225175,pin,5323,Status: Nicht gesperrt,false
+2348,Ziegelmühler Wand,11.3307,49.6902,pin,5323,Status: Nicht gesperrt,false
+2349,Schlöttermühler Wände,11.335179031089,49.690661724706,pin,5323,Status: Nicht gesperrt,false
+2350,Dachlwand + Sektor Herbst,11.336159369708,49.690923227452,pin-blocked,5323,Status: Gesperrt,true
+2351,Rumpelkammer + Auenland,11.33574,49.69145,pin,5323,Status: Nicht gesperrt,false
+2352,Eldorado,11.3414,49.6917,pin,5323,Status: Nicht gesperrt,false
+2353,Haselstaudener Wände,11.28498,49.68576,pin,5323,Status: Nicht gesperrt,false
+2354,Großer Mönch,11.28656,49.68568,pin,5323,Status: Nicht gesperrt,false
+2355,Nonne,11.28756,49.68486,pin,5323,Status: Nicht gesperrt,false
+2356,Kleiner Mönch,11.287938,49.684985,pin,5323,Status: Nicht gesperrt,false
+2357,Topfstein,11.28758,49.68554,pin,5323,Status: Nicht gesperrt,false
+2358,Fürther Turm,11.28374,49.68193,pin,5323,Status: Nicht gesperrt,false
+2359,Hohle Kirche (Burggraf),11.28259,49.68224,pin,5323,Status: Nicht gesperrt,false
+2360,Wetterstein,11.28901,49.68171,pin,5323,Status: Nicht gesperrt,false
+2361,Hammerbühler Turm,11.2742,49.6978,pin,5323,Status: Nicht gesperrt,false
+2362,Fuchsstein,11.28982,49.68154,pin,5323,Status: Nicht gesperrt,false
+2363,Hohe Geisel,11.27906,49.67791,pin-blocked,5323,Status: Gesperrt,true
+2364,Holzhauswand,11.27181,49.69799,pin,5323,Status: Nicht gesperrt,false
+2365,Großenoher Wand,11.278827218746,49.678161365617,pin-blocked,5323,Status: Gesperrt,true
+2366,Höfleser Wand und Turm,11.27945,49.67754,pin,5323,Status: Nicht gesperrt,false
+2367,Kurfürst,11.2808,49.6773,pin,5323,Status: Nicht gesperrt,false
+2368,Waldmannspitze,11.27955,49.67768,pin-blocked,5323,Status: Gesperrt,true
+2369,Albrecht-Dürer-Fels (Augustusfelsen),11.264973428677,49.695096865204,pin,5323,Status: Nicht gesperrt,false
+2370,Brüchige Wand,11.261575463683,49.692155525744,pin,5323,Status: Nicht gesperrt,false
+2371,Nebelsteiner Wand + Kapuziner,11.2615,49.6907,pin,5323,Status: Nicht gesperrt,false
+2372,Thuisbrunner Block (Raketenriss),11.2523,49.6898,pin,5323,Status: Nicht gesperrt,false
+2373,Saufels,11.30368,49.68344,pin,5323,Status: Nicht gesperrt,false
+2374,Bahnhof,11.24744,49.68521,pin,5323,Status: Nicht gesperrt,false
+2375,Rechte Dörnhofer Wand,11.2758,49.6822,pin,5323,Status: Nicht gesperrt,false
+2376,Egloffsteiner Gemsenwand und Nebenmassiv (Pfarrfels),11.262,49.7059,pin-blocked,5323,Status: Gesperrt,true
+2377,Linke Dörnhofer Wand,11.277465984896,49.679751054214,pin-blocked,5323,Status: Gesperrt,true
+2378,Balkenstein,11.2615,49.7087,pin,5323,Status: Nicht gesperrt,false
+2408,Rote Wand (Ammerthaler Wand),11.7481,49.44528,pin,5323,Status: Nicht gesperrt,false
+2409,Zankelstein,11.520438,49.503802,pin,234,Status: Nicht gesperrt,false
+2410,Herzogenreuther Wand,11.0863,49.91348,pin,235,Status: Nicht gesperrt,false
+2411,Herzogenreuther Findling,11.087042257507,49.913233539439,pin,235,Status: Nicht gesperrt,false
+2412,Lauterachfels,11.71047,49.36253,pin-blocked,5323,Status: Gesperrt,true
+2413,Happy-Hippo-Wand,11.71892,49.34978,pin,5323,Status: Nicht gesperrt,false
+2414,Kleine Wand & Welzenbach Ged.-Wand und Nebenmassiv,11.72104,49.34843,pin,5323,Status: Nicht gesperrt,false
+2415,Dachlwand,11.71948,49.34967,pin,5323,Status: Nicht gesperrt,false
+2416,Brennnesselwand,11.71504,49.35112,pin,5323,Status: Nicht gesperrt,false
+2417,Ransbacher Block,11.72864,49.34307,pin,5323,Status: Nicht gesperrt,false
+2418,Grundfels,11.61357,49.554273,pin,234,Status: Nicht gesperrt,false
+2419,Dohlenwand,11.571708,49.506126,pin,234,Status: Nicht gesperrt,false
+2420,Brosinnadel,11.561794580337,49.510961093602,pin-blocked,234,Status: Gesperrt,true
+2421,Oeder Wand,11.561486,49.511253,pin-blocked,234,Status: Gesperrt,true
+2422,Oeder Schlucht,11.562653818881,49.510375143138,pin,234,Status: Nicht gesperrt,false
+2423,Oeder Fels,11.561178,49.511546,pin-blocked,234,Status: Gesperrt,true
+2424,Hammertalwand,11.55936,49.514601,pin,234,Status: Nicht gesperrt,false
+2425,Lehenhammertalwände,11.560391,49.516306,pin,234,Status: Nicht gesperrt,false
+2426,Lehenstein,11.558302,49.512328,pin,234,Status: Nicht gesperrt,false
+2427,Haunritzer Wand,11.588183,49.48916,pin,234,Status: Nicht gesperrt,false
+2428,Märchenland,11.588585,49.489514,pin,234,Status: Nicht gesperrt,false
+2429,Alter Fritz,11.586734,49.490486,pin,234,Status: Nicht gesperrt,false
+2430,Kuhfels,11.650973641754,49.482378138769,pin,234,Status: Nicht gesperrt,false
+2431,Schwender Wand,11.631748,49.418203,pin,5323,Status: Nicht gesperrt,false
+2432,Hoher Fels & Steinerne Krone,11.597056,49.474239,pin,234,Status: Nicht gesperrt,false
+2433,Buchenstein,11.614264,49.513858,pin,234,Status: Nicht gesperrt,false
+2434,Lichtenegger Wand,11.597764,49.4767,pin,234,Status: Nicht gesperrt,false
+2435,Hartenfels,11.63761,49.531184,pin,234,Status: Nicht gesperrt,false
+2436,Algersdorfer Wand,11.411586,49.586027,pin,234,Status: Nicht gesperrt,false
+2437,Algersdorfer Schattenwand,11.408489,49.588009,pin-blocked,234,Status: Gesperrt,true
+2438,Bolzenstein,11.415763,49.590877,pin,234,Status: Nicht gesperrt,false
+2439,Devils Garden,11.358777,49.636114,pin,5323,Status: Nicht gesperrt,false
+2440,Naifertaler Klettergarten,11.361124,49.625127,pin,5323,Status: Nicht gesperrt,false
+2441,Rabenstein,11.374928,49.596992,pin,5323,Status: Nicht gesperrt,false
+2442,Glatzenstein,11.372398,49.543875,pin,234,Status: Nicht gesperrt,false
+2443,Grauer Fels,11.442412,49.55575,pin-blocked,234,Status: Gesperrt,true
+2444,Gmabrocken,11.491796872797,49.48435389217,pin,234,Status: Nicht gesperrt,false
+2445,Happurger Wand,11.49164,49.484793,pin,234,Status: Nicht gesperrt,false
+2446,Hohler Fels,11.492021,49.484832,pin-blocked,234,Status: Gesperrt,true
+2447,Kirchtalwände,11.56825,49.452303,pin,234,Status: Nicht gesperrt,false
+2448,Kanzelfels (Förrenbach),11.505494,49.468378,pin,234,Status: Nicht gesperrt,false
+2449,Gotzenberger Wand,11.534677972274,49.446173325223,pin,234,Status: Nicht gesperrt,false
+2450,Riesturm,11.56122,49.515061,pin,234,Status: Nicht gesperrt,false
+2451,Gotzenberger Turm,11.534333,49.446446,pin,234,Status: Nicht gesperrt,false
+2452,Teufelslöcher,11.25488,49.97211,pin,233,Status: Nicht gesperrt,false
+2453,Dohlenstein und Nebenwand,11.27585,49.97199,pin,233,Status: Nicht gesperrt,false
+2454,Kaiserbachtaler (oder Kainachtaler) Riesenüberhang,11.27516,49.97094,pin,233,Status: Nicht gesperrt,false
+2455,Rotenstein,11.135366309821,49.869107689031,pin,235,Status: Nicht gesperrt,false
+2456,Luisenwand,11.137623066362,49.869223404752,pin,235,Status: Nicht gesperrt,false
+2457,Burggruber Wand,11.135906664976,49.868935582892,pin,235,Status: Nicht gesperrt,false
+2458,Burggruber Block,11.136891504159,49.868965713276,pin,235,Status: Nicht gesperrt,false
+2459,Oberngruber Wand,11.13004,49.86481,pin,235,Status: Nicht gesperrt,false
+2460,Feierabendwand,11.13325,49.87166,pin,235,Status: Nicht gesperrt,false
+2461,Hoher Stein,11.171139342604,49.882930361551,pin,235,Status: Nicht gesperrt,false
+2463,Traindorfer Wand,11.18159,49.86154,pin,235,Status: Nicht gesperrt,false
+2464,Totenstein,11.193019111808,49.842341554725,pin,235,Status: Nicht gesperrt,false
+2465,Fürther Wand,11.19881,49.84262,pin,235,Status: Nicht gesperrt,false
+2466,Veilbronner Wand,11.19675,49.840417,pin,235,Status: Nicht gesperrt,false
+2467,Totensteinwände,11.192642210773,49.842082629141,pin,235,Status: Nicht gesperrt,false
+2469,Delago Gedenkwand,11.18972,49.83744,pin,235,Status: Nicht gesperrt,false
+2470,Rabesberger Wand,11.52965638854,49.593916072947,pin,234,Status: Nicht gesperrt,false
+2471,Beach (Mühlwand),11.507348920045,49.612974595144,pin,234,Status: Nicht gesperrt,false
+2472,Gotthardskirche,11.525182352568,49.603426243969,pin,234,Status: Nicht gesperrt,false
+2473,Veldner Wand,11.518666973014,49.612033605532,pin,234,Status: Nicht gesperrt,false
+2474,Zimmerbergwände,11.542708012724,49.601033418732,pin-blocked-partial,234,Status: Teilweise gesperrt,true
+2475,Katzenlöcher - SASN-Wand,11.559876379252,49.606854381165,pin,234,Status: Nicht gesperrt,false
+2476,Katzenlöcher - Noristurm,11.553033,49.605211,pin,234,Status: Nicht gesperrt,false
+2477,Katzenlöcher - Bärnhofer Wand,11.552561,49.605325,pin,234,Status: Nicht gesperrt,false
+2478,Katzenlöcher - Fer-May-Wand,11.560127514427,49.60700631776,pin,234,Status: Nicht gesperrt,false
+2479,Stadeltenne,11.54406293952,49.607857676557,pin,234,Status: Nicht gesperrt,false
+2480,Vöderreuther Wand und Turm,11.56142,49.61202,pin,234,Status: Nicht gesperrt,false
+2481,Stefansturm und Sulzfels,11.564663111502,49.613028535516,pin,234,Status: Nicht gesperrt,false
+2482,Hartensteiner Wand,11.524207613746,49.592151775974,pin,234,Status: Nicht gesperrt,false
+2483,Weißenstein,11.531947461613,49.634754316666,pin,234,Status: Nicht gesperrt,false
+2484,Veldner Turm,11.513243283841,49.609962424366,pin,234,Status: Nicht gesperrt,false
+2510,Sniperblock (Jurablock),11.60396,49.63652,pin,234,Status: Nicht gesperrt,false
+2511,Krötenland,11.60259,49.63677,pin,234,Status: Nicht gesperrt,false
+2512,Waldkopf,11.60215,49.63476,pin,234,Status: Nicht gesperrt,false
+2513,Glocke (Steinerne Stadt),11.601760763033,49.635712388267,pin,234,Status: Nicht gesperrt,false
+2515,Armstrong,11.602543103694,49.634372951115,pin,234,Status: Nicht gesperrt,false
+2516,Spitzer Turm,11.602915513441,49.634300028436,pin,234,Status: Nicht gesperrt,false
+2517,Zwei Brüder (Beide Brüder),11.603629754798,49.634319102646,pin,234,Status: Nicht gesperrt,false
+2518,Waldgeist,11.603346059263,49.634435726656,pin,234,Status: Nicht gesperrt,false
+2519,Märchenland (Birglandwand),11.604698875303,49.634615435798,pin,234,Status: Nicht gesperrt,false
+2520,Feenland,11.603861688254,49.634463705451,pin,234,Status: Nicht gesperrt,false
+2521,Maximilianswand,11.615252979401,49.634835262911,pin,234,Status: Nicht gesperrt,false
+2522,Krottenseer Turm,11.614439204195,49.635113166267,pin,234,Status: Nicht gesperrt,false
+2523,4.Dimension (Vierte Dimension),11.60557,49.63338,pin,234,Status: Nicht gesperrt,false
+2524,Pölze,11.59301318451,49.636912781212,pin,234,Status: Nicht gesperrt,false
+2525,Projektwand,11.60023,49.64226,pin,234,Status: Nicht gesperrt,false
+2526,Kanzelfels (Krottensee),11.59866,49.64165,pin,234,Status: Nicht gesperrt,false
+2527,ZZ-Top Grotte,11.62815,49.63524,pin,234,Status: Nicht gesperrt,false
+2528,Vogelherdgrotte,11.59392,49.63416,pin,234,Status: Nicht gesperrt,false
+2529,Geheimbund,11.602507263943,49.64072808828,pin,234,Status: Nicht gesperrt,false
+2530,Teddywand,11.638399623739,49.643517237471,pin,234,Status: Nicht gesperrt,false
+2531,Immer Höher Turm,11.49985,49.60816,pin,234,Status: Nicht gesperrt,false
+2532,Roter Fels,11.49617,49.60271,pin,234,Status: Nicht gesperrt,false
+2533,Emporwand,11.49447,49.60126,pin,234,Status: Nicht gesperrt,false
+2534,Ankatalwand & Ankatalturm,11.486605275957,49.601757806452,pin,234,Status: Nicht gesperrt,false
+2535,Zsigmondy Gedenk-Wand,11.49642,49.60141,pin,234,Status: Nicht gesperrt,false
+2536,Brückenwand,11.4922,49.60318,pin,234,Status: Nicht gesperrt,false
+2537,Big Mushroom,11.48692,49.60238,pin,234,Status: Nicht gesperrt,false
+2538,Ochsenstein,11.48652,49.60364,pin,234,Status: Nicht gesperrt,false
+2539,Student,11.484931,49.585433,pin,234,Status: Nicht gesperrt,false
+2540,Artelshofer Wand,11.4971,49.57872,pin,234,Status: Nicht gesperrt,false
+2541,Schmerzzentrum,11.501200046245,49.564325994634,pin,234,Status: Nicht gesperrt,false
+2542,Pavian,11.48706,49.58313,pin,234,Status: Nicht gesperrt,false
+2543,Große Wacht,11.50079,49.56379,pin,234,Status: Nicht gesperrt,false
+2544,Kleine Wacht,11.49669,49.56084,pin,234,Status: Nicht gesperrt,false
+2545,Langenstein,11.46217,49.56869,pin,234,Status: Nicht gesperrt,false
+2546,Riffler,11.475621491994,49.540088700324,pin,234,Status: Nicht gesperrt,false
+2547,Düsselbacher Wand,11.483753158875,49.54807437232,pin,234,Status: Nicht gesperrt,false
+2548,Welle,11.54652,49.74614,pin,234,Status: Nicht gesperrt,false
+2549,Flemtalwächter,11.593997081438,49.722341127317,pin,234,Status: Nicht gesperrt,false
+2550,Luxer,11.545365648447,49.745223731943,pin,234,Status: Nicht gesperrt,false
+2551,Flemtalwand,11.59276,49.7229,pin,234,Status: Nicht gesperrt,false
+2552,Geheimaktion,11.59236,49.70475,pin,234,Status: Nicht gesperrt,false
+2553,Hüttenwand,11.59334,49.72174,pin,234,Status: Nicht gesperrt,false
+2554,Weidlwanger Wand,11.55797,49.7308,pin,234,Status: Nicht gesperrt,false
+2555,Hainbronner Pfeiler,11.55604,49.73952,pin,234,Status: Nicht gesperrt,false
+2556,Wachbergfelsen,11.55549,49.73911,pin,234,Status: Nicht gesperrt,false
+2557,Kommunenblock,11.656893882656,49.610654726811,pin,234,Status: Nicht gesperrt,false
+2558,Breitenstein,11.647194917675,49.59974812193,pin,234,Status: Nicht gesperrt,false
+2559,Riglashofer Turm (Riglashofer Wand),11.62924,49.57488,pin,234,Status: Nicht gesperrt,false
+2560,Kühloch,11.657952188998,49.6103847949,pin,234,Status: Nicht gesperrt,false
+2561,Steinberg,11.653065920191,49.604719761439,pin-blocked,234,Status: Gesperrt,true
+2562,Himmelsfels (Toni-Schmidt-Ged. Wand),11.54467,49.54661,pin,234,Status: Nicht gesperrt,false
+2563,Annawand & Annaturm,11.543642126875,49.546720335391,pin,234,Status: Nicht gesperrt,false
+2564,Lug ins Land,11.54118,49.54781,pin,234,Status: Nicht gesperrt,false
+2565,Petrus (mit Schwanzflosse & Steiler Zahn),11.541930323923,49.547269723375,pin,234,Status: Nicht gesperrt,false
+2566,Sepp Bader Ged.-Wand,11.542346769506,49.547280503595,pin,234,Status: Nicht gesperrt,false
+2567,Schmidtstadter Wand,11.56929,49.54485,pin,234,Status: Nicht gesperrt,false
+2568,Prellstein,11.542361051901,49.548175972863,pin,234,Status: Nicht gesperrt,false
+2569,Drachenburg,11.54494,49.54429,pin,234,Status: Nicht gesperrt,false
+2570,Drachenhöhle,11.54528,49.54474,pin,234,Status: Nicht gesperrt,false
+2571,Nischenwand,11.547504560389,49.538132226595,pin-blocked,234,Status: Gesperrt,true
+2572,Gemeindefels,11.55203,49.53758,pin,234,Status: Nicht gesperrt,false
+2573,Weiße Wand,11.542118684095,49.544063917812,pin,234,Status: Nicht gesperrt,false
+2574,Starenfels,11.55566,49.54019,pin-blocked,234,Status: Gesperrt,true
+2575,Röthenbacher Wand und Turm,11.543432318299,49.5439342216,pin,234,Status: Nicht gesperrt,false
+2576,Münchner Wand,11.576362081627,49.554675805554,pin,234,Status: Nicht gesperrt,false
+2577,Wichtelfels,11.574584130438,49.555018190397,pin,234,Status: Nicht gesperrt,false
+2578,Bodenbergwand,11.55123,49.54198,pin,234,Status: Nicht gesperrt,false
+2579,Klausner Wand,11.55175,49.56122,pin,234,Status: Nicht gesperrt,false
+2580,Habichtfels,11.55966,49.56102,pin-blocked,234,Status: Gesperrt,true
+2581,Schlaraffenland,11.531587810384,49.552210283376,pin,234,Status: Nicht gesperrt,false
+2582,Sprungstein,11.512598737502,49.549486244342,pin,234,Status: Nicht gesperrt,false
+2583,Mittelbergwand,11.527578405292,49.550729484154,pin,234,Status: Nicht gesperrt,false
+2584,Castellwand,11.527982775731,49.54930230616,pin,234,Status: Nicht gesperrt,false
+2585,Schwarzbrennerei,11.54541003781,49.5389372278,pin,234,Status: Nicht gesperrt,false
+2586,Applauskurve,11.36511759932,49.818845798322,pin,235,Status: Nicht gesperrt,false
+2587,Hang around,11.31137,49.77108,pin,235,Status: Nicht gesperrt,false
+2588,Eichner Gedenkwand,11.24162,49.81353,pin,235,Status: Nicht gesperrt,false
+2589,Brunnsteinwand,11.24469,49.81815,pin,235,Status: Nicht gesperrt,false
+2590,Dachsbau,11.23597,49.82125,pin,235,Status: Nicht gesperrt,false
+2591,Matterhornwand und Richard-Vogel-Ged. Wand,11.23539,49.81422,pin-blocked,235,Status: Gesperrt,true
+2592,Ruine Neideck,11.23369,49.8093,pin,235,Status: Nicht gesperrt,false
+2593,Krankenhausfels,11.21937,49.78415,pin,235,Status: Nicht gesperrt,false
+2594,Schauertaler Ostwand,11.21673,49.8153,pin,235,Status: Nicht gesperrt,false
+2595,Schauertaler Turm,11.21617,49.81329,pin,235,Status: Nicht gesperrt,false
+2596,Streitberger Schild,11.22023,49.81241,pin,235,Status: Nicht gesperrt,false
+2597,Glatte Wand,11.2264,49.81457,pin,235,Status: Nicht gesperrt,false
+2598,Brocksfels,11.22934,49.81438,pin,235,Status: Nicht gesperrt,false
+2599,Kaiserbachtaler Wand (Kainachtaler Wand),11.2866,49.96163,pin-blocked,233,Status: Gesperrt,true
+2600,Torbogen + Nebenmassiv,11.27407,49.97137,pin,233,Status: Nicht gesperrt,false
+2601,Hochburg des Terrors,11.2731,49.9865,pin,233,Status: Nicht gesperrt,false
+2602,Säukirchner Turm (Säukerng),11.27654,49.98209,pin-blocked,233,Status: Gesperrt,true
+2603,Kuhleutner Wand,11.27467,49.99111,pin,233,Status: Nicht gesperrt,false
+2604,Schwalbenstein,11.305,50.00543,pin,233,Status: Nicht gesperrt,false
+2605,Eherbacher Wand,11.2694,49.99913,pin,233,Status: Nicht gesperrt,false
+2606,Wetterspitze,11.30553,50.00206,pin,233,Status: Nicht gesperrt,false
+2607,Schirradorfer Block,11.31028,50.005,pin,233,Status: Nicht gesperrt,false
+2608,Kuhkirchner Wand,11.23927,49.95884,pin-blocked,233,Status: Gesperrt,true
+2609,DTC (Double Trouble Company),11.22675417917,49.959191129013,pin,233,Status: Nicht gesperrt,false
+2610,Tritzmann Ged.-Wand,11.203772186977,49.961975011307,pin,233,Status: Nicht gesperrt,false
+2611,Treunitzer Wand,11.18834,49.97062,pin,233,Status: Nicht gesperrt,false
+2612,Freiheitsfels (Hintere Treunitzer Wand),11.19021,49.96877,pin,233,Status: Nicht gesperrt,false
+2613,Treunitzer Pfeiler,11.19084,49.96872,pin,233,Status: Nicht gesperrt,false
+2614,Freundschaftsturm,11.23661,49.81493,pin-blocked,235,Status: Gesperrt,true
+2615,Vorderer Paradiestalwächter,11.19392,49.97468,pin,233,Status: Nicht gesperrt,false
+2616,Nasenlöcherturm und Lagerstein,11.196,49.97706,pin,233,Status: Nicht gesperrt,false
+2617,Finger Gottes,11.29524,49.77335,pin,235,Status: Nicht gesperrt,false
+2618,Dachstein,11.19232,49.97791,pin,233,Status: Nicht gesperrt,false
+2619,Wüstenstein,11.18835,49.98947,pin,233,Status: Nicht gesperrt,false
+2620,Gelbe Wand,11.18961,49.97895,pin,233,Status: Nicht gesperrt,false
+2621,Hinterer Paradiestalwächter,11.18089,49.99709,pin,233,Status: Nicht gesperrt,false
+2622,Steinfelder Wand,11.14661,49.98158,pin,233,Status: Nicht gesperrt,false
+2623,Steinfelder Turm + Jurawand,11.14705,49.98175,pin-blocked,233,Status: Gesperrt,true
+2624,Steinfelder Wändchen (Samestase),11.151644870928,49.978996823627,pin,233,Status: Nicht gesperrt,false
+2625,Treunitzer Klettergarten,11.20909,49.95911,pin,233,Status: Nicht gesperrt,false
+2626,Spitzenstein,11.21245,50.01535,pin,233,Status: Nicht gesperrt,false
+2627,Leumer Ged.-Wand,11.196154326986,50.024859623703,pin,233,Status: Nicht gesperrt,false
+2628,Hüttenwand(Hüttenriss),11.195812435481,50.024839023765,pin,233,Status: Nicht gesperrt,false
+2629,Lichtenfelser Dach,11.19447,50.02431,pin,233,Status: Nicht gesperrt,false
+2630,Ziegenfelder Wände (Klinge),11.19392,50.02538,pin,233,Status: Nicht gesperrt,false
+2631,Geierwand,11.190212293342,50.028417530035,pin,233,Status: Nicht gesperrt,false
+2632,Weihersmühler Wand,11.21907,50.04267,pin,233,Status: Nicht gesperrt,false
+2633,Frankendorfer Klettergarten (Dragonerseite),11.07666,49.84177,pin,235,Status: Nicht gesperrt,false
+2634,Frankendorfer Klettergarten (Landrichterseite),11.080612719961,49.844325618294,pin-blocked,235,Status: Gesperrt,true
+2635,"Frankendorfer Kletterg. (Annastein, Annasteinseite)",11.06934,49.84082,pin,235,Status: Nicht gesperrt,false
+2636,Buchauer Wände,11.232372582404,50.044120107995,pin,233,Status: Nicht gesperrt,false
+2637,Emporwand + Uhustein + Jörns Wand,11.23039,50.045,pin-blocked,233,Status: Gesperrt,true
+2638,Mosenbergwände,11.19599,50.05192,pin,233,Status: Nicht gesperrt,false
+2639,Hohe Wand,11.22302,50.04542,pin,233,Status: Nicht gesperrt,false
+2640,Suttenstein,11.22362,50.04501,pin,233,Status: Nicht gesperrt,false
+2641,Toni Schmid Ged.-Wand (Schloss),11.203187613509,50.034651386142,pin,233,Status: Nicht gesperrt,false
+2642,Luisenwand,11.203526674152,50.036224426981,pin,233,Status: Nicht gesperrt,false
+2643,Holzgauer Wand (Altes Schloss),11.20381,50.03552,pin,233,Status: Nicht gesperrt,false
+2644,Bauernschmitt Ged.-Wand (Schloss),11.20352,50.0344,pin,233,Status: Nicht gesperrt,false
+2645,Wassermannwand,11.22709,50.05612,pin,233,Status: Nicht gesperrt,false
+2646,Schammendorfer Wand,11.226,50.05653,pin,233,Status: Nicht gesperrt,false
+2647,Altbabawand,11.20342,50.02953,pin,233,Status: Nicht gesperrt,false
+2648,Rote Wand,11.20347,50.03025,pin-blocked,233,Status: Gesperrt,true
+2649,Rolandfels,11.20358,50.03154,pin,233,Status: Nicht gesperrt,false
+2650,Hanfplantage,11.203372621745,50.030779409122,pin,233,Status: Nicht gesperrt,false
+2651,Regenwand (Sonnenwand),11.26424,50.07172,pin,233,Status: Nicht gesperrt,false
+2652,Diebesloch,11.201140808605,50.030885308778,pin,233,Status: Nicht gesperrt,false
+2653,Sonnenwand,11.266472867244,50.072095116745,pin,233,Status: Nicht gesperrt,false
+2654,Roter Mönch,11.201011097093,50.029617444024,pin,233,Status: Nicht gesperrt,false
+2655,Niestener Wand,11.26731,50.07205,pin,233,Status: Nicht gesperrt,false
+2656,Efeuwand,11.270301781636,50.072861319031,pin,233,Status: Nicht gesperrt,false
+2657,Hammerschmiedturm (Hammerschmiede),11.200821639878,50.032696375248,pin,233,Status: Nicht gesperrt,false
+2658,Höhlenwand,11.2713,50.07285,pin,233,Status: Nicht gesperrt,false
+2659,Diagonalriss + Kraftriss,11.26113,50.05396,pin-blocked,233,Status: Gesperrt,true
+2660,Wunkendorfer Eck,11.2604,50.05376,pin-blocked,233,Status: Gesperrt,true
+2661,Krassacher Türme,11.26062,50.0546,pin,233,Status: Nicht gesperrt,false
+2662,Torfelsen,11.26147,50.05331,pin,233,Status: Nicht gesperrt,false
+2664,Bärentalwächter,11.260981414993,50.052668452145,pin,233,Status: Nicht gesperrt,false
+2665,Würgauer Wand,11.099198453687,49.980157143844,pin,233,Status: Nicht gesperrt,false
+2666,Würgauer Nadel,11.099093158718,49.979700336247,pin,233,Status: Nicht gesperrt,false
+2667,Frankenriss,11.098438643326,49.982530029056,pin-blocked,233,Status: Gesperrt,true
+2668,Dolomit,11.0988,49.98148,pin-blocked,233,Status: Gesperrt,true
+2669,Edelweißwand,11.09929,49.98181,pin-blocked,233,Status: Gesperrt,true
+2670,Fiechtlwand,11.09905,49.98208,pin-blocked,233,Status: Gesperrt,true
+2671,Bayerlgedenkwand,11.099138424231,49.981364609463,pin-blocked,233,Status: Gesperrt,true
+2672,Nürnberger Turm,11.098740596954,49.981028049885,pin,233,Status: Nicht gesperrt,false
+2673,Bayreuther Wand,11.0991,49.98114,pin,233,Status: Nicht gesperrt,false
+2674,Kreuzstein,11.099278984765,49.980850864818,pin,233,Status: Nicht gesperrt,false
+2675,Gewitterriss,11.099677434934,49.980448542969,pin,233,Status: Nicht gesperrt,false
+2676,Frankenwand,11.098629365978,49.982315240239,pin-blocked,233,Status: Gesperrt,true
+2677,Fermeda,11.09925,49.98055,pin,233,Status: Nicht gesperrt,false
+2678,Bamberger Turm,11.098861327892,49.98011113287,pin,233,Status: Nicht gesperrt,false
+2679,Würgauer Wändchen,11.104349914927,49.976174967699,pin,233,Status: Nicht gesperrt,false
+2680,Wacholderspitze,11.101374605455,49.97808177766,pin,233,Status: Nicht gesperrt,false
+2681,Gipfelstürmerblock,11.08451,49.99169,pin,233,Status: Nicht gesperrt,false
+2682,Karl-Reinhard Ged.-Wand,11.083913130029,49.991343024283,pin,233,Status: Nicht gesperrt,false
+2683,Burglesauer Block,11.08422,49.99199,pin,233,Status: Nicht gesperrt,false
+2684,Civetta,11.084851602825,49.991887491058,pin,233,Status: Nicht gesperrt,false
+2685,"Burglesauer Gebiet (Burglesauer Wand, Fellhorn, Winkerblock, Backschüssel)",11.08793,49.99926,pin,233,Status: Nicht gesperrt,false
+2686,"Stephansturm, Dreitorspitze & Kleine Wand",11.08466,49.99938,pin,233,Status: Nicht gesperrt,false
+2687,Katzenbuckel,11.06456,50.0218,pin,233,Status: Nicht gesperrt,false
+2688,Kleiner Stübiger Turm,11.081679213973,50.008435247768,pin,233,Status: Nicht gesperrt,false
+2689,Großer Stübiger Turm,11.08198681,50.008871818923,pin,233,Status: Nicht gesperrt,false
+2690,Bindelwand,11.09704,50.02475,pin,233,Status: Nicht gesperrt,false
+2691,Eigerblock,11.08952,50.03473,pin,233,Status: Nicht gesperrt,false
+2692,Alpenvereinswand & Coburger Wand,11.10914,50.02712,pin,233,Status: Nicht gesperrt,false
+2693,Lippert Ged.-Wand,11.10919835935,50.025853592086,pin,233,Status: Nicht gesperrt,false
+2694,Falkenwand,11.114729381736,50.027571313917,pin,233,Status: Nicht gesperrt,false
+2695,Juraeck,11.114386272732,50.030119619648,pin,233,Status: Nicht gesperrt,false
+2696,Wattendorfer Wand,11.118348352827,50.032084481057,pin,233,Status: Nicht gesperrt,false
+2697,Eichiger Turm,11.157,50.05738,pin,233,Status: Nicht gesperrt,false
+2698,Eichiger Zwillinge (Eichiger Felswunderland),11.15691,50.05698,pin,233,Status: Nicht gesperrt,false
+2699,Kemitzenstein,11.10995,50.05058,pin,233,Status: Nicht gesperrt,false
+2700,Altenburgwand,11.063786036885,50.022596097494,pin,233,Status: Nicht gesperrt,false
+2701,Staffelberg,11.02319,50.09269,pin,233,Status: Nicht gesperrt,false
+2702,Großer Juraturm,11.259792117242,50.05192494109,pin-blocked,233,Status: Gesperrt,true
+2705,Eulenwand,11.080583,49.9214,pin,235,Status: Nicht gesperrt,false
+3855,Rabenfels,11.598689719499,49.643151321141,pin,234,Status: Nicht gesperrt,false
+3856,Bladerunnerwand,11.601258213465,49.643410234528,pin,234,Status: Nicht gesperrt,false
+3857,Moskitorock,11.602954841629,49.643642715902,pin-blocked,234,Status: Gesperrt,true
+3858,Folterkammer,11.605130415412,49.643053013276,pin-blocked,234,Status: Gesperrt,true
+3935,Fuchsbau,11.365766491318,49.815293748639,pin,235,Status: Nicht gesperrt,false
+3936,Zamonien,11.365288782658,49.814846125679,pin,235,Status: Nicht gesperrt,false
+3937,Schlupflochfels,11.36414,49.81636,pin-blocked,235,Status: Gesperrt,true
+3938,Gangsta´s Paradise,11.3627,49.81682,pin,235,Status: Nicht gesperrt,false
+3939,Wackelstein,11.36376,49.81833,pin,235,Status: Nicht gesperrt,false
+3940,"Pornowand (Bugfels, Rötliches Massiv)",11.36722,49.81957,pin,235,Status: Nicht gesperrt,false
+3941,Schweinsmühler Wand (Linke),11.388878932911,49.825286898532,pin-blocked,235,Status: Gesperrt,true
+3942,Heldwand,11.38023,49.82706,pin-blocked,235,Status: Gesperrt,true
+3943,Burg Rabenstein (+ Rabensteinwächter),11.371118677045,49.821672188164,pin,235,Status: Nicht gesperrt,false
+3944,Schneiderloch (Burn for you),11.36985,49.82043,pin,235,Status: Nicht gesperrt,false
+3945,Neumühle (Witchcraft),11.37342,49.82297,pin,235,Status: Nicht gesperrt,false
+3996,Einstein,11.3766,49.82776,pin,235,Status: Nicht gesperrt,false
+3997,Moschendorfer Wand,11.32855,49.79631,pin,235,Status: Nicht gesperrt,false
+3998,Gerüchteküche,11.33152,49.78595,pin-blocked,235,Status: Gesperrt,true
+3999,Ailsbachtaler Block,11.36097,49.81068,pin,235,Status: Nicht gesperrt,false
+4000,Ailsbachtaler Turm,11.360622388637,49.810735094452,pin,235,Status: Nicht gesperrt,false
+4001,Steinerne Welt,11.33423,49.80268,pin,235,Status: Nicht gesperrt,false
+4002,Alter Freund,11.3445,49.8022,pin,235,Status: Nicht gesperrt,false
+4003,Hungenberger Wand,11.34409,49.80182,pin,235,Status: Nicht gesperrt,false
+4010,Enzenstein,11.366431978533,49.562842711208,pin,234,Status: Nicht gesperrt,false
+4011,Flemtalpilz (Flemtaler Pilz),11.593382982227,49.723245101326,pin,234,Status: Nicht gesperrt,false
+4012,Todsfeldwand (Thuisbrunner Wand),11.260693858965,49.690797717891,pin-blocked,5323,Status: Gesperrt,true
+4014,Leo Maduschka Gedenkwand,11.192245156653,49.841567839658,pin,235,Status: Nicht gesperrt,false
+4534,Erdenkäufer Wand,11.620941352485,49.631944762675,pin,234,Status: Nicht gesperrt,false
+4537,Weiße Hülle (Stille Aussicht),11.610983559418,49.621446221408,pin,234,Status: Nicht gesperrt,false
+4539,Kalmusfels,11.69685,49.443216,pin,5323,Status: Nicht gesperrt,false
+4586,Rote Kante,11.61889,49.65305,pin,234,Status: Nicht gesperrt,false
+4587,"Sackdillinger Turm (Sackturm, Sackwand)",11.641428831291,49.643679521107,pin,234,Status: Nicht gesperrt,false
+4589,Oceans Eleven,11.61416,49.64972,pin,234,Status: Nicht gesperrt,false
+4590,Stoneage,11.630690834903,49.650091359815,pin,234,Status: Nicht gesperrt,false
+4591,"Labyrinth-Turm (Felskessel, Teddywand Nebenfels)",11.639119811902,49.643171486008,pin,234,Status: Nicht gesperrt,false
+4592,Sonnenuhr (Schelmbachstein),11.590401067815,49.60667619699,pin,234,Status: Nicht gesperrt,false
+4594,Sutzer Berg,11.626233232081,49.598233140234,pin,234,Status: Nicht gesperrt,false
+4596,Hohenbergturm,11.544115107508,49.53197723499,pin,234,Status: Nicht gesperrt,false
+4597,Grünreuther Wand,11.548783393825,49.590312797074,pin,234,Status: Nicht gesperrt,false
+4598,Breitensteiner Mandl,11.648381772684,49.599354480381,pin,234,Status: Nicht gesperrt,false
+4603,Türkenfelsen,11.596841323873,49.471221286317,pin,234,Status: Nicht gesperrt,false
+4614,Bastelstube,11.598,49.640333,pin,234,Status: Nicht gesperrt,false
+4615,Ape Index Grotte,11.600390856558,49.63421745425,pin,234,Status: Nicht gesperrt,false
+4616,Zinkenstein,11.6024,49.636583,pin,234,Status: Nicht gesperrt,false
+4617,Schattenwand,11.528784350386,49.549260020716,pin,234,Status: Nicht gesperrt,false
+4618,Norisbrettl (mit Castellturm & Dachlwand),11.531211422767,49.544405518276,pin,234,Status: Nicht gesperrt,false
+4619,Nussbergwand,11.603791740022,49.59549963922,pin,234,Status: Nicht gesperrt,false
+4620,Hollenstein,11.483534697206,49.764437549946,pin,234,Status: Nicht gesperrt,false
+4621,Hauseckenwand,11.562685672917,49.553927657654,pin,234,Status: Nicht gesperrt,false
+4622,Hauseck,11.556502674016,49.545011273204,pin,234,Status: Nicht gesperrt,false
+4623,Wagnerfels (inkl. Seriennummer),11.331181167466,49.785429224116,pin,235,Status: Nicht gesperrt,false
+4624,Schweigelstein,11.331281055154,49.787173909973,pin,235,Status: Nicht gesperrt,false
+4625,Aussiedlerstein,11.331351719956,49.787837506761,pin,235,Status: Nicht gesperrt,false
+4626,Power,11.364288657251,49.811695612748,pin,235,Status: Nicht gesperrt,false
+4627,Zauppenberger Wand,11.377878583912,49.826517339051,pin,235,Status: Nicht gesperrt,false
+4628,Hardcorewändchen,11.369905000337,49.819517655656,pin,235,Status: Nicht gesperrt,false
+4629,Schwingbogen,11.246008141945,49.81846020887,pin,235,Status: Nicht gesperrt,false
+4630,Hummelstaner Block,11.231002317367,49.81508433145,pin,235,Status: Nicht gesperrt,false
+4631,Aquarium,11.189680519343,50.027882450282,pin,233,Status: Nicht gesperrt,false
+4632,Hexenkessel,11.230682122351,50.044332951723,pin,233,Status: Nicht gesperrt,false
+4642,Kleine Egloffsteiner Wand,11.254460256321,49.704698884629,pin,5323,Status: Nicht gesperrt,false
+4643,Mostvieler Wand (Spiegelfels),11.25931,49.71266,pin,5323,Status: Nicht gesperrt,false
+4644,Affalterthalblock + Affalterthalturm,11.26245,49.71216,pin,5323,Status: Nicht gesperrt,false
+4646,Frauenhöhle,11.251977300119,49.70911272865,pin,5323,Status: Nicht gesperrt,false
+4647,Mostvieler Turm,11.259337556402,49.712990277822,pin,5323,Status: Nicht gesperrt,false
+4651,Haidhofer Schlossbergwand,11.218159170558,49.693302736341,pin,5323,Status: Nicht gesperrt,false
+4652,Torstein,11.643204205632,49.603836284328,pin,234,Status: Nicht gesperrt,false
+4653,Breitenstein,11.231866298879,49.719591691495,pin,5323,Status: Nicht gesperrt,false
+4654,Birkenfels,11.601717902318,49.46980477918,pin,234,Status: Nicht gesperrt,false
+4656,Gewitterstein,11.646495263328,49.5994153853,pin,234,Status: Nicht gesperrt,false
+4664,Frauenturm,11.252647621676,49.709000611229,pin,5323,Status: Nicht gesperrt,false
+4665,Schiffsbug,11.246212642743,49.716309556606,pin,5323,Status: Nicht gesperrt,false
+4666,Äpfelbacher Wand,11.245623060325,49.721946128823,pin-blocked,5323,Status: Gesperrt,true
+4667,Falscher Schwur,11.262030508379,49.706734408105,pin,5323,Status: Nicht gesperrt,false
+4668,Berg-Frei-Turm,11.262645404727,49.725042809727,pin,5323,Status: Nicht gesperrt,false
+4669,Wolkenstein,11.256261812654,49.724663847933,pin,5323,Status: Nicht gesperrt,false
+4670,Burgstall,11.266878297164,49.711544455477,pin,5323,Status: Nicht gesperrt,false
+4683,Weißer Grat,11.48114746084,49.588932399574,pin,234,Status: Nicht gesperrt,false
+4684,Geierstein,11.43333333,49.61786667,pin,5323,Status: Nicht gesperrt,false
+4687,Gaisheimer Wand,11.616930621008,49.555121996109,pin,234,Status: Nicht gesperrt,false
+4709,Leidingshofer Wand,11.2073,49.841,pin,235,Status: Nicht gesperrt,false
+4712,Birkenreuther Wand,11.22345,49.787,pin,235,Status: Nicht gesperrt,false
+4713,Sachsenmühler Nordwand,11.305833,49.77486,pin,235,Status: Nicht gesperrt,false
+4714,Frankenwohnheim,11.3421,49.7677,pin,235,Status: Nicht gesperrt,false
+4715,Enigma,11.3387,49.8348,pin,235,Status: Nicht gesperrt,false
+4716,Lochbergwand,11.3351,49.8622,pin,235,Status: Nicht gesperrt,false
+4717,Rupertuswand,11.0146,49.87635,pin,235,Status: Nicht gesperrt,false
+4718,Neuhauser Wand,11.2251,49.9105,pin,235,Status: Nicht gesperrt,false
+4719,Plankenfelser Schlossturm,11.33296,49.8852,pin,235,Status: Nicht gesperrt,false
+4720,Neidensteiner Wand,11.2632,49.953,pin,235,Status: Nicht gesperrt,false
+4721,Venushügel,11.2486,49.95895,pin,235,Status: Nicht gesperrt,false
+4722,Fundgrube,11.08083,49.9139,pin,235,Status: Nicht gesperrt,false
+4723,Schlosswand,11.08058,49.921472,pin-blocked,235,Status: Gesperrt,true
+4724,Silbermond,11.2293,50.048866,pin,233,Status: Nicht gesperrt,false
+4725,Leienfelser Pfeiler,11.3697,49.70813,pin,5323,Status: Nicht gesperrt,false
+4726,Fuchsloch,11.22181,49.70485,pin,5323,Status: Nicht gesperrt,false
+4727,Reipertsgeseer Wand,11.3832,49.6582,pin,5323,Status: Nicht gesperrt,false
+4728,Strahlenfels,11.377239,49.653478,pin,5323,Status: Nicht gesperrt,false
+4740,Aussiedlerhof,11.62542,49.61902,pin,234,Status: Nicht gesperrt,false
+4741,Locher Felsen,11.64475,49.61473,pin,234,Status: Nicht gesperrt,false
+4742,Teufelsstuhl,11.64543,49.61006,pin,234,Status: Nicht gesperrt,false
+4743,Steinberg Nordseite,11.65124,49.60485,pin,234,Status: Nicht gesperrt,false
+4744,Rosengarten,11.60863,49.59104,pin,234,Status: Nicht gesperrt,false
+4745,Freudenmauer,11.46461,49.6079,pin,234,Status: Nicht gesperrt,false
+4746,Sieglitzberger Nadel,11.49,49.57269,pin,234,Status: Nicht gesperrt,false
+4747,Neutrale Zone,11.51577,49.5472,pin,234,Status: Nicht gesperrt,false
+4748,Neue Fischbrunner Wand,11.51306,49.54583,pin,234,Status: Nicht gesperrt,false
+4749,Neidstallwand,11.55885,49.51532,pin,234,Status: Nicht gesperrt,false
+4750,Etzelwanger Wand,11.58144,49.52922,pin,234,Status: Nicht gesperrt,false
+4751,Sieben Brüder,11.57834,49.53292,pin,234,Status: Nicht gesperrt,false
+4752,Flinzbergwand,11.61575,49.54234,pin,234,Status: Nicht gesperrt,false
+4753,Henastoa,11.66712,49.52423,pin,234,Status: Nicht gesperrt,false
+4754,Nonnhofer Hochfels,11.63309,49.46357,pin,234,Status: Nicht gesperrt,false
+4755,Hagfels,11.62567,49.42259,pin,5323,Status: Nicht gesperrt,false
+4756,Gumpenwand,11.65172,49.41201,pin,5323,Status: Nicht gesperrt,false
+4757,Bettelmannsfels,11.68333,49.39733,pin,5323,Status: Nicht gesperrt,false
+4758,Kalvarienwand,11.68602,49.40708,pin,5323,Status: Nicht gesperrt,false
+4759,Flügelwand,11.72695,49.34,pin,5323,Status: Nicht gesperrt,false
+4761,Hummellöcher,11.69578,49.33205,pin,5323,Status: Nicht gesperrt,false
+4890,Ammerrieder Fels,11.60332,49.47107,pin,5323,Status: Nicht gesperrt,false
+4892,Bärensteinwände,11.33,49.76392,pin,5323,Status: Nicht gesperrt,false
+4893,Bärleinhuter,11.4227,49.97833,pin,5323,Status: Nicht gesperrt,false
+4894,Brändelstein,11.55647,49.59878,pin,234,Status: Nicht gesperrt,false
+4895,Breitenbrunner Wände,11.7602,49.48655,pin,5323,Status: Nicht gesperrt,false
+4896,Buckenreuther Pfeiler,11.22082,49.75851,pin,5323,Status: Nicht gesperrt,false
+4897,Buschenberg,11.64593,49.44977,pin,5323,Status: Nicht gesperrt,false
+4898,Catch Me Wandl,11.37743,49.8258,pin,5323,Status: Nicht gesperrt,false
+4899,Daniels Turm,11.55422,49.60303,pin,234,Status: Nicht gesperrt,false
+4900,Däumling,11.55422,49.60303,pin,234,Status: Nicht gesperrt,false
+4901,RaGUw und DTH-Fels,11.63085,49.41887,pin,5323,Status: Nicht gesperrt,false
+4902,Eibgrat,11.41975,49.6458,pin,5323,Status: Nicht gesperrt,false
+4903,Eiserne Jungfrau,11.25493,49.95907,pin,233,Status: Nicht gesperrt,false
+4904,Eschenfelder Block,11.60913,49.58017,pin,234,Status: Nicht gesperrt,false
+4905,Gräfenberger Turm,11.34427,49.7222,pin,5323,Status: Nicht gesperrt,false
+4906,Hängender Stein,11.50787,49.60553,pin,234,Status: Nicht gesperrt,false
+4907,Heidelberg,11.25513,49.7279,pin,5323,Status: Nicht gesperrt,false
+4908,Hintere Reibertsbergwand - Ganz rechte Wand,11.34427,49.7222,pin,5323,Status: Nicht gesperrt,false
+4909,Hohlleitenfels,11.46677,49.56622,pin,234,Status: Nicht gesperrt,false
+4910,Hühnerstein,11.39615,49.65707,pin,5323,Status: Nicht gesperrt,false
+4911,Kleiner Turm,11.29657,49.6913,pin,5323,Status: Nicht gesperrt,false
+4912,Intensivstation,11.35712,49.7851,pin,5323,Status: Nicht gesperrt,false
+4913,Kugelspielturm,11.26162,49.69197,pin,5323,Status: Nicht gesperrt,false
+4914,Kuhleutner Wand Nebenmassiv,11.27477,49.99128,pin,233,Status: Nicht gesperrt,false
+4915,Kurt Albert Ged.-Wand,11.52348,49.54845,pin,234,Status: Nicht gesperrt,false
+4916,Lauterachstube,11.72868,49.34163,pin,5323,Status: Nicht gesperrt,false
+4917,Liegenschaft,11.62978,49.57452,pin,234,Status: Nicht gesperrt,false
+4918,Löwenstein,11.5074,49.60505,pin,234,Status: Nicht gesperrt,false
+4919,Naturfreundefels,11.6183,49.48573,pin,5323,Status: Nicht gesperrt,false
+4920,Oberrieder Turm,11.51795,49.36987,pin,5323,Status: Nicht gesperrt,false
+4921,Osterloch Wände,11.70047,49.44063,pin,5323,Status: Nicht gesperrt,false
+4922,Paralleluniversum,11.39733,49.77733,pin,5323,Status: Nicht gesperrt,false
+4923,Pfingstwände - Pfingstwand links,11.44392,49.656,pin,5323,Status: Nicht gesperrt,false
+4924,Pornohöhle,11.33465,49.69028,pin,5323,Status: Nicht gesperrt,false
+4925,Purzelstein,11.21667,49.929,pin,235,Status: Nicht gesperrt,false
+4926,Ransbacher Block Nebenmassiv,11.72864,49.34307,pin,5323,Status: Nicht gesperrt,false
+4927,Rupprechtstein,11.58535,49.53727,pin,234,Status: Nicht gesperrt,false
+4928,Rudi Mehl Ged. Block und Sargträgerwand,11.28192,49.68768,pin,5323,Status: Nicht gesperrt,false
+4929,Rupprechtswand,11.4841,49.599,pin,234,Status: Nicht gesperrt,false
+4930,Schafberg,11.648,49.61,pin,234,Status: Nicht gesperrt,false
+4931,Scheibletten,11.23048,49.78711,pin,5323,Status: Nicht gesperrt,false
+4932,Schlampenland,11.76633,49.4318,pin,5323,Status: Nicht gesperrt,false
+4933,Streichelzoo,11.4233,49.76873,pin,5323,Status: Nicht gesperrt,false
+4934,Schneiderei,11.23048,49.78732,pin,5323,Status: Nicht gesperrt,false
+4935,Sulzfels,11.5647,49.6131,pin,234,Status: Nicht gesperrt,false
+4936,Thuisbrunner Felsen,11.24833,49.69087,pin,5323,Status: Nicht gesperrt,false
+4937,Truppachwand,11.33872,49.87972,pin,235,Status: Nicht gesperrt,false
+4938,Verlorene Welt,11.54632,49.4165,pin,235,Status: Nicht gesperrt,false
+4939,Winterstein,11.33673,49.6302,pin,5323,Status: Nicht gesperrt,false
+4940,Wirtsfels,11.58472,49.48773,pin,234,Status: Nicht gesperrt,false
+4941,ZK-Fels,11.63128,49.4202,pin,5323,Status: Nicht gesperrt,false
+4942,Bamberger Pfeiler,11.19037,49.97967,pin,233,Status: Nicht gesperrt,false
+4943,Bärenkäfig,11.3341,49.76178,pin,5323,Status: Nicht gesperrt,false
+4944,Bischofsberg,11.30862,49.81452,pin,235,Status: Nicht gesperrt,false
+4946,Brunhildenstein,11.25583,49.80833,pin,235,Status: Nicht gesperrt,false
+4947,Edelweißblock,11.2008,49.84135,pin,235,Status: Nicht gesperrt,false
+4948,Felsentor,11.26157,50.05343,pin,233,Status: Nicht gesperrt,false
+4949,Froschstein,11.20295,49.84975,pin,235,Status: Nicht gesperrt,false
+4950,Gügel,11.06658,49.95053,pin,233,Status: Nicht gesperrt,false
+4951,Gummizelle,11.32865,49.85105,pin,235,Status: Nicht gesperrt,false
+4953,Heinrich Uhl Ged. Fels,11.25583,49.80833,pin,235,Status: Nicht gesperrt,false
+4954,Hinterzimmer,11.33833,49.87558,pin,235,Status: Nicht gesperrt,false
+4955,Kulmbacher Wand,11.1885,49.98352,pin,233,Status: Nicht gesperrt,false
+4957,Lochauer Wand,11.34688,49.90937,pin-blocked,235,Status: Gesperrt,true
+4958,Muggendorfer Wand,11.2575,49.78242,pin,235,Status: Nicht gesperrt,false
+4959,Nervenheilanstalt,11.18985,49.84375,pin,235,Status: Nicht gesperrt,false
+4960,Obere Muggendorfer Wände,11.25793,49.80833,pin,235,Status: Nicht gesperrt,false
+4961,Paradieswand,11.19037,49.97967,pin,233,Status: Nicht gesperrt,false
+4962,Sandkasten,11.36717,49.8205,pin,235,Status: Nicht gesperrt,false
+4963,Schallmauer,11.24435,49.95977,pin,233,Status: Nicht gesperrt,false
+4964,Scheibe,11.3082,49.7778,pin,235,Status: Nicht gesperrt,false
+4965,Schrumpelrisse,11.33302,49.83077,pin,235,Status: Nicht gesperrt,false
+4966,Torstein,11.19192,49.96875,pin,233,Status: Nicht gesperrt,false
+4967,Teufelswand,11.22828,50.04892,pin,233,Status: Nicht gesperrt,false
+4968,Unterailsfelder Wand,11.3437,49.80477,pin,235,Status: Nicht gesperrt,false
+4969,Unterailsfelder Turm,11.3437,49.80477,pin,235,Status: Nicht gesperrt,false
+4970,Verbrechereck,11.27523,49.79287,pin,235,Status: Nicht gesperrt,false
+4971,"Weinzierl Ged. Wand, obere und untere",11.24197,49.80737,pin,235,Status: Nicht gesperrt,false
+4972,Wiesentturm,11.32723,49.7808,pin,235,Status: Nicht gesperrt,false
+4973,Wüstenstein Nebenmassiv,11.18775,49.9904,pin,233,Status: Nicht gesperrt,false
+4974,Zellblock - Zellwand Nebenfels,11.3299,49.851,pin,235,Status: Nicht gesperrt,false
+4975,Zigeunerstube,11.18703,49.98928,pin,233,Status: Nicht gesperrt,false
+4976,Ewige Jagdgründe,11.57268,49.60972,pin,234,Status: Nicht gesperrt,false
+4977,Felsländl,11.61133,49.70723,pin,234,Status: Nicht gesperrt,false
+4978,Pfingstwände - Filmpalast,11.44392,49.656,pin,5323,Status: Nicht gesperrt,false
+2468,Piccolino,11.525571505599,49.600554588357,pin,234,Status: Nicht gesperrt,false

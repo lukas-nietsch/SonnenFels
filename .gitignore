@@ -1,0 +1,28 @@
+# Große Rohdaten / abgeleitete Raster
+dgm/
+data/raw/
+*.tif
+*.tif.aux.xml
+*.vrt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Vite
+node_modules/
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+
+# Abgeleitete Pipeline-Ergebnisse (neu erzeugbar)
+data/walls.gpkg
+data/walls_crags.csv
+data/horizons.npz
+data/qa/
+data/download.log

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sonnenFels</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀</text></svg>" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <div class="topbar">
+      <div class="brand">☀ sonnenFels</div>
+      <input id="search" list="crag-names" placeholder="Fels suchen …" autocomplete="off" aria-label="Fels suchen" />
+      <datalist id="crag-names"></datalist>
+    </div>
+
+    <div class="timebar" role="group" aria-label="Datum und Uhrzeit">
+      <div class="timebar-row">
+        <button class="icon-btn" data-day-step="-1" aria-label="Vorheriger Tag">‹</button>
+        <input type="date" id="date" aria-label="Datum" />
+        <button class="icon-btn" data-day-step="1" aria-label="Nächster Tag">›</button>
+        <button class="text-btn" id="today">Jetzt</button>
+        <span class="spacer"></span>
+        <span id="sun-info" class="sun-info"></span>
+      </div>
+      <div class="timebar-row">
+        <button class="play-btn" id="play" aria-label="Abspielen">▶</button>
+        <div class="slider-wrap">
+          <div id="time-track" class="time-track"></div>
+          <input type="range" id="time" min="0" max="1435" step="5" aria-label="Uhrzeit" />
+        </div>
+        <span id="time-label" class="time-label">12:00</span>
+      </div>
+      <div class="sun-times" id="sun-times"></div>
+    </div>
+
+    <aside id="panel" class="panel" aria-label="Felsdetails"></aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
