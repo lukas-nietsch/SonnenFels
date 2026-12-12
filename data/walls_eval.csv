@@ -1,44 +1,44 @@
-crag_id,name,wall,referenz,erkannt_haupt,erkannt_bereiche,fehler_grad,anteil_passend,konfidenz,snap_m,ok
-1986,Amerikanische Botschaft,,S,S,SO-S-SW,14,0.51,hoch,3.7,ja
-2240,Amphitheater,,NO,NO,NW-N-NO-O,5,0.69,hoch,1.4,ja
-1823,Aufseßtal Südwand,Hauptwand,S,SW,S-SW-W,27,0.38,mittel,11.8,ja
-1826,Bayreuther Riss,,S,S,SO-S-SW,9,0.7,hoch,5.9,ja
-1827,Blechfass,,O,SO,NO-O-SO,24,0.43,hoch,0.6,ja
-2253,Breitenberg Nordwand,Hauptwand,N,N,NW-N-NO,5,0.52,niedrig,51.6,ja
-2254,Breitenberg Südwand,Hauptwand,S,W,SW-W,74,0.17,niedrig,29.3,NEIN
-1981,Bärenschluchtwände,,SSW,SW,S-SW-W,23,0.47,hoch,2.8,ja
-1828,Clubbwall,,OSO,SO,O-SO-S,21,0.53,hoch,1.3,ja
-1831,Eibenwände,,NNW,NW,W-NW-N-NO,23,0.4,hoch,2.5,ja
-1974,Erinnerungswand,,NON,NO,N-NO-O-SO,44,0.28,mittel,13.3,NEIN
-1837,Freudenhaus (Aalkorber Wände),,SSO,SO,O-SO-S,14,0.51,hoch,4.6,ja
-1838,Geckofels,,S,SO,SO-S,32,0.39,hoch,0.1,NEIN
-1842,Harry Potter Wand,,N,N,NW-N,15,0.64,mittel,11.5,ja
-1738,Hetzendorfer Wand,,S,S,NO-O-SO-S-SW,2,0.5,hoch,1.6,ja
-1844,Höllenstein,,SW,SW,SW-W-NW,20,0.5,mittel,13.2,ja
-2310,Jules Verne Wand,,W,W,SW-W-NW,4,0.52,hoch,6.2,ja
-2189,Klagemauer,,SO,SW,SW,88,0.0,mittel,11.6,NEIN
-1853,Mader Gedächtniswand,,N,N,N-NO,18,0.53,hoch,1.3,ja
-2334,Marientaler Wände,,NW,NW,W-NW-N,11,0.62,mittel,10.9,ja
-1859,Neppwand,,W,SW,SW-W-NW,24,0.47,hoch,6.4,ja
-1864,Obere Gößweinsteiner Wand,,N,N,N-NO,15,0.67,hoch,0.8,ja
-2167,Pottensteiner Wand,,N,N,NW-N-NO-O,8,0.49,mittel,18.4,ja
-1978,Püttlacher Wand,,NON,NO,W-NW-N-NO,19,0.46,hoch,0.6,ja
-1804,Rodenstein (Walberla),,SWW,W,SW-W,0,0.65,hoch,3.4,ja
-1815,Ruine Leienfels,,WWN,W,"NO, SW-W-NW",37,0.35,mittel,22.9,NEIN
-2329,Röthelfels,,S,S,SO-S-SW,13,0.66,hoch,0.3,ja
-1927,Sachsenmühler Südwand,Hauptwand,S,SO,O-SO-S-SW,37,0.28,hoch,4.9,NEIN
-1948,Schlossbergwand,,WSW,NO,NO-O,164,0.0,mittel,19.0,NEIN
-1951,Schlosszwergwand,,WSW,NO,NO-O,172,0.01,hoch,6.0,NEIN
-1876,Schwarze Wand,,OSO,SO,NO-O-SO-S,12,0.53,mittel,18.8,ja
-1750,Schöne Aussicht (Höllenstein),,S,S,SO-S-SW-W-NW,14,0.54,hoch,8.9,ja
-2243,Schüttersmühler Wand,,SSW,SW,S-SW,13,0.67,hoch,3.2,ja
-2182,Soranger Wand,,S,S,SO-S-SW,16,0.48,mittel,11.7,ja
-1742,Spieser Wand,,NNW,NW,W-NW-N-NO-O,34,0.29,hoch,7.9,NEIN
-2228,Stierberger Nordwand,Hauptwand,N,N,"SW, NW-N",17,0.51,mittel,15.5,ja
-2165,Trautner Gedächtniswand,,N,NO,NW-N-NO-O,32,0.41,mittel,16.2,NEIN
-1970,Tüchersfelder Wand,,S,S,SO-S-SW-W,15,0.38,hoch,6.0,ja
-1885,Untere Gößweinsteiner Wände,,N,NO,NW-N-NO-O,52,0.36,hoch,0.8,NEIN
-1884,Waischenfelder Turm,,S,S,SO-S-SW,14,0.49,hoch,0.5,ja
-1979,Weidener Wand,,NWN,NW,SW-W-NW-N-NO,15,0.24,hoch,0.4,ja
-1931,Weiße Wand,,SSW,SW,O-SO-S-SW,11,0.59,hoch,0.5,ja
-1817,Wolfsberger Grotte,,N,N,NW-N-NO,19,0.43,hoch,5.5,ja
+crag_id,name,wall,referenz,erkannt_haupt,erkannt_bereiche,fehler_grad,anteil_passend,konfidenz,snap_m,quelle,ok
+1986,Amerikanische Botschaft,,S,S,SO-S-SW,15,0.39,hoch,3.1,lidar,ja
+2240,Amphitheater,,NO,NO,NW-N-NO-O,6,0.55,hoch,1.3,lidar,ja
+1823,Aufseßtal Südwand,Hauptwand,S,S,SO-S-SW-W,18,0.28,mittel,11.1,lidar,ja
+1826,Bayreuther Riss,,S,S,SO-S-SW,7,0.51,hoch,5.4,lidar,ja
+1827,Blechfass,,O,SO,NO-O-SO-S,24,0.38,hoch,0.2,lidar,ja
+2253,Breitenberg Nordwand,Hauptwand,N,N,W-NW-N-NO,2,0.49,niedrig,51.3,lidar,ja
+2254,Breitenberg Südwand,Hauptwand,S,W,S-SW-W,75,0.17,niedrig,23.0,lidar,NEIN
+1981,Bärenschluchtwände,,SSW,SW,S-SW-W,24,0.43,hoch,3.1,lidar,ja
+1828,Clubbwall,,OSO,SO,O-SO-S,21,0.47,hoch,0.1,lidar,ja
+1831,Eibenwände,,NNW,NW,SW-W-NW-N-NO,2,0.31,hoch,0.8,lidar,ja
+1974,Erinnerungswand,,NON,O,N-NO-O-SO,57,0.24,mittel,12.1,lidar,NEIN
+1837,Freudenhaus (Aalkorber Wände),,SSO,SO,NO-O-SO-S,23,0.32,hoch,4.6,lidar,ja
+1838,Geckofels,,S,SO,NO-O-SO-S-SW,32,0.32,hoch,0.3,lidar,NEIN
+1842,Harry Potter Wand,,N,N,NW-N-NO,9,0.4,hoch,3.4,lidar,ja
+1738,Hetzendorfer Wand,,S,S,NO-O-SO-S-SW,5,0.29,hoch,0.9,lidar,ja
+1844,Höllenstein,,SW,W,SW-W-NW,28,0.41,mittel,14.4,lidar,ja
+2310,Jules Verne Wand,,W,W,SW-W-NW,3,0.45,hoch,6.0,lidar,ja
+2189,Klagemauer,,SO,SW,SW,87,0.01,mittel,10.2,lidar,NEIN
+1853,Mader Gedächtniswand,,N,N,N-NO,16,0.46,hoch,1.0,lidar,ja
+2334,Marientaler Wände,,NW,NW,W-NW-N,11,0.52,hoch,2.5,lidar,ja
+1859,Neppwand,,W,W,SW-W-NW,17,0.44,hoch,6.1,lidar,ja
+1864,Obere Gößweinsteiner Wand,,N,N,NW-N-NO,14,0.57,hoch,0.6,lidar,ja
+2167,Pottensteiner Wand,,N,N,NW-N-NO-O,12,0.45,mittel,18.6,lidar,ja
+1978,Püttlacher Wand,,NON,NO,W-NW-N-NO-O,21,0.39,hoch,0.3,lidar,ja
+1804,Rodenstein (Walberla),,SWW,W,S-SW-W,3,0.51,hoch,4.0,lidar,ja
+1815,Ruine Leienfels,,WWN,NO,SW-W-NW-N-NO-O,93,0.22,mittel,17.0,lidar,NEIN
+2329,Röthelfels,,S,S,SO-S-SW,13,0.6,hoch,0.1,lidar,ja
+1927,Sachsenmühler Südwand,Hauptwand,S,SO,O-SO-S-SW,24,0.28,hoch,4.3,lidar,ja
+1948,Schlossbergwand,,WSW,NO,N-NO-O,162,0.01,mittel,20.2,lidar,NEIN
+1951,Schlosszwergwand,,WSW,NO,NO-O,168,0.02,hoch,6.3,lidar,NEIN
+1876,Schwarze Wand,,OSO,SO,NO-O-SO-S,12,0.48,mittel,19.0,lidar,ja
+1750,Schöne Aussicht (Höllenstein),,S,S,SO-S-SW-W-NW,15,0.31,hoch,9.1,lidar,ja
+2243,Schüttersmühler Wand,,SSW,SW,S-SW-W,13,0.53,hoch,3.3,lidar,ja
+2182,Soranger Wand,,S,S,SO-S-SW-W,15,0.39,hoch,9.3,lidar,ja
+1742,Spieser Wand,,NNW,NW,W-NW-N-NO-O,31,0.25,hoch,8.0,lidar,NEIN
+2228,Stierberger Nordwand,Hauptwand,N,N,"SW, NW-N",10,0.38,hoch,10.0,lidar,ja
+2165,Trautner Gedächtniswand,,N,NO,NW-N-NO-O,25,0.37,mittel,15.4,lidar,ja
+1970,Tüchersfelder Wand,,S,S,SO-S-SW-W,16,0.34,hoch,3.8,lidar,ja
+1885,Untere Gößweinsteiner Wände,,N,NO,NW-N-NO-O,62,0.31,hoch,0.2,lidar,NEIN
+1884,Waischenfelder Turm,,S,S,SO-S-SW,7,0.49,hoch,1.0,lidar,ja
+1979,Weidener Wand,,NWN,W,SW-W-NW-N-NO,61,0.22,hoch,0.2,lidar,NEIN
+1931,Weiße Wand,,SSW,SW,S-SW,10,0.49,hoch,0.1,lidar,ja
+1817,Wolfsberger Grotte,,N,N,"SO, NW-N-NO",10,0.35,hoch,5.3,lidar,ja

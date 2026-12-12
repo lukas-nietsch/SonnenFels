@@ -1,6 +1,7 @@
 # sonnenFels – Besonnung von Kletterfelsen (nördlicher Frankenjura)
 
-> Status: **W1 + W2 fertig** 2026-12-12 (Karte, Zeitleiste, Dashboard mit Geländeschatten).
+> Status: **W1 + W2 + LiDAR (L1–L6) fertig** 2026-12-12 (Karte, Zeitleiste, Dashboard mit Geländeschatten,
+> Wand-Erkennung auf LiDAR-Felsoberfläche, Horizonte für alle Konfidenzen).
 > Nächster Schritt: W3 (Schatten-Overlay auf der Karte).
 > Beim Session-Start zuerst "Offene Fragen" und "Phasenplan" prüfen und aktualisieren.
 
@@ -71,16 +72,27 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   (`parse_aspect_field`: `S`, `200`, `SWW`, `N-W-SW`, `S, NW`).
 - `pipeline/walls.py` – Phase 2 Wand-Erkennung (Parameter oben im Skript) →
   `data/walls.gpkg` (Layer `segments`, `normals` = 8-m-Pfeile, `crags`), `data/walls_crags.csv`
-  (inkl. `hist36` = Flächen-Histogramm in 10°-Klassen). `--ids`, `--reference`, `--plot`
-  (→ `data/qa/<id>.png`). Laufzeit alle Felsen ~30 s.
-- `pipeline/eval_walls.py` – Abgleich mit Referenzen → Tabelle + `data/walls_eval.csv`.
+  (inkl. `hist36` = Flächen-Histogramm in 10°-Klassen, `source` = lidar/dgm1). `--ids`, `--reference`,
+  `--plot` (→ `data/qa/<id>.png`), `--no-lidar --out-suffix _dgm` (alter DGM-Stand zum Vergleich).
+  Quelle: LiDAR-Felsoberfläche 0,5 m (Neigung > 60°), wenn alle Kacheln des ±180-m-Fensters gerastert
+  sind, sonst DGM1 (> 55°). Flächen-Schwellen in m². Wandfuß = min. Boden (LiDAR/DGM) der Segmentzellen.
+- `pipeline/eval_walls.py` – Abgleich mit Referenzen → Tabelle + `data/walls_eval.csv` (`--suffix _dgm`).
+- `pipeline/lidar_raster.py` – L2: `lidar/<X_Y>.laz` → `data/lidar_raster/<X_Y>_h.tif` (Float32: ground,
+  single20, dsm, last20) + `_n.tif` (UInt16: nsingle, nmulti, nbuild, nlast20, nground), 0,5 m, ~22 MB/Kachel,
+  + `heights.vrt`/`counts.vrt`. Ruft `tools/laz/rasterize.mjs` (Node, laz-perf) parallel auf; überspringt
+  Fertiges. Nach Änderung der Bänder: `data/lidar_raster/*` löschen und neu rastern (~30–60 min).
+- `pipeline/lidar_surface.py` – L3: `RockSurface.window(x, y, r)` → Felsoberfläche 0,5 m (Boden + Fels),
+  Felsmaske, Fels-über-Boden. Fels = letzte Kl.-20-Rückstrahlungen über Boden, dicht, glatt, ohne
+  Bodenpunkte; offen (Einzelrückstr.) oder unter Kronendach (DSM ≥ 3 m darüber, dann muss die
+  Komponente den Boden berühren); Gebäudepuffer 4 m; Komponente ≥ 4 m² und ≥ 3 m hoch.
+  Bekannt: einzelne Dächer (nicht als Kl. 6 klassifiziert) und dichte Kronen rutschen durch.
 - **VRT neu bauen (Pfade relativ zur VRT!):** `cd data && gdalbuildvrt dgm1.vrt ../dgm/*.tif`.
   Pipeline-Skripte von überall aufrufbar (`python3 pipeline/walls.py`).
 - `pipeline/horizons.py` – Horizontprofil je Segment (nur Konfidenz `hoch`, `--all-confidence`
-  für alle): Beobachter = Segment-Schwerpunkt + 2 m nach außen, Gelände + 1 m; 360 Azimute;
-  Nah 3–300 m aus `dgm1.vrt`, Fern 300–3000 m aus `data/dgm5.tif` (5 m gemittelt, per
+  für alle): Beobachter = Segment-Schwerpunkt + 2 m nach außen, auf halber Wandhöhe (LiDAR) bzw.
+  Gelände + 1 m (DGM); 360 Azimute; Nah 3–300 m aus `dgm1.vrt` + LiDAR-Felstürme (±190 m, 1-m-Maximum), Fern 300–3000 m aus `data/dgm5.tif` (5 m gemittelt, per
   gdalwarp erzeugt, Befehl im Docstring); Erdkrümmung + Refraktion. → `data/horizons.npz`
-  (uint8, v/2 − 10 °). 493 Felsen / 24.131 Segmente in ~30 s (14 Prozesse).
+  (uint8, v/2 − 10 °). Mit `--all-confidence`: 776 Felsen in ~80 s (14 Prozesse).
   Plausibilität: Horizont vor der Wand Median 3,5°, hinter der Wand 47°.
 - `pipeline/export_web.py` – `walls.gpkg` + `walls_crags.csv` + `horizons.npz` →
   `web/public/data/crags.json` (`{meta, crags}`; Felsen mit Horizont haben `sunRow`),
@@ -109,6 +121,14 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
 - Basiskarten (geprüft): OpenTopoMap (Standard), OSM, basemap.de (BKG WMTS),
   Luftbild Bayern DOP40 (WMS `geoservices.bayern.de/od/wms/dop/v1/dop40`, Layer `by_dop40c`),
   Overlay Relief Bayern (WMS `.../dgm/v1/relief`, Layer `by_relief_schraeglicht`).
+- **LiDAR-Test (2026-12-12):** Bayern OpenData Laserpunkte (LAZ 1.4, Format 6, CC BY 4.0),
+  1-km-Kacheln `https://geodaten.bayern.de/odd_data/laser/<X_Y>.laz` (190–420 MB/Kachel, ~25–37 Mio.
+  Punkte; Polygonauswahl/Größe per POST EWKT an `geoservices.bayern.de/services/poly2metalink/{shortInfo,metalink}/laser`).
+  Klassen: 2 Boden, 6 Gebäude, 20 Objekt (Vegetation **und Fels!**). Kacheln in `lidar/` (nicht im Repo).
+  Lesen ohne PDAL/laspy: Node + laz-perf (WASM) in `tools/laz` (`npm --prefix tools/laz install`);
+  `extract.mjs <jobs.json>` schneidet Punkte (x,y,z,Klasse,Return) als Binärdatei für Profil-Analysen aus.
+  Befund: Felstürme stehen als Kl.-20-Punkte bis ~17 m über dem DGM-Boden (DGM1 schneidet Türme ab);
+  viele Felsen stecken aber auch in Kl. 2; Exposition ähnlich wie DGM, Umrisse schärfer.
 - `data/` – abgeleitete Listen/Ergebnisse; `dgm/` – Kacheln (beide nicht/teilweise im Repo).
 
 ## Fachlicher Ansatz
@@ -221,6 +241,28 @@ Stufen:
   Pipeline; WebGL-Layer, der pro Pixel Richtung Sonne durchs Gelände läuft (Raymarching,
   Schrittweite wächst mit Distanz, gröbere Zoomstufe für die Ferne). Speicherbedarf
   Kacheln ~1–2 GB → für späteres Hosting evtl. PMTiles (eine Datei, HTTP-Range).
+
+## LiDAR-Plan (vom Nutzer bestätigt 2026-12-12, ✅ umgesetzt)
+Ziel: Wand-Erkennung auf **Felsoberflächen-Raster 0,5 m** aus LiDAR statt DGM1.
+- L1 Download: `data/tiles_lidar.txt` (Radius 200 m um CSV-Punkte, 533 Kacheln, ~140 GB) →
+  `python3 pipeline/download_dgm.py data/tiles_lidar.txt --source laser` → `lidar/`. LAZ **behalten**.
+- L2 Raster je Kachel (Node, laz-perf): Boden (max Kl. 2), Felsoberfläche (Boden + Kl.-20-Einzelrück-
+  strahlungen ohne Vegetation), Zähler Einzel/Mehrfach, Gebäudemaske (Kl. 6) → `data/lidar_raster/` + VRT.
+- L3 Störungen: Gebäudepuffer, Mindesthöhe/-fläche gegen Mauern, Vegetationsfilter; Kalibrierung an Testfelsen.
+- L4 `walls.py` auf Felsoberfläche (DGM1-Fallback ohne LiDAR); Wandhöhe = Felsoberkante − Boden am Fuß;
+  Konfidenz mit LiDAR-Felsnachweis.
+- L5 Horizonte: Nahbereich aus Felsoberfläche (Türme werfen Schatten), Fern weiter DGM5.
+- L6 Bewertung (43 Referenzen + 5 Testfelsen), Horizonte für alle Konfidenzen, Web-Export, Commit.
+Entscheidungen: Radius 150 m genügt; Überhänge nicht berücksichtigt (Wände senkrecht);
+`reference_walls.gpkg` bleibt maßgebliche Eingabe.
+
+Ergebnis L6 (2026-12-12): 533 LAZ (~140 GB) geladen und gerastert (`data/lidar_raster`, ~12 GB).
+`walls.py`: 813 Felsen in 150 s, 28.348 Segmente, Quelle LiDAR 808 / DGM1 5; Konfidenz hoch 530 /
+mittel 188 / niedrig 86 / kein Fels 9 (DGM: 493/213/90/17). Referenz 33/43 ok, Median-Fehler 16°
+(DGM 32/43, 17°). Weiter falsch: Schlossberg-/Schlosszwergwand (NO statt WSW), Klagemauer,
+Breitenberg Südwand, Ruine Leienfels, Erinnerungswand; neu > 30° daneben: Weidener Wand,
+Untere Gößweinsteiner Wände, Spieser Wand, Geckofels. Horizonte jetzt für alle Konfidenzen
+(776 Felsen); Web-Daten 20,7 MB.
 
 ## TODO (vom Nutzer festgehalten)
 - **Felserkennung deutlich verbessern** (Wand-Erkennung `pipeline/walls.py`; Schwachstellen

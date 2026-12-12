@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
-    out = args.out or ROOT / "data" / f"tiles_{args.radius_km:g}km.txt"
+    out = (args.out or ROOT / "data" / f"tiles_{args.radius_km:g}km.txt").resolve()
     crags = load_crags(args.csv)
     tiles = tiles_within_radius([(c["x"], c["y"]) for c in crags], args.radius_km * 1000)
 

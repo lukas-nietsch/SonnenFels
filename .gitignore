@@ -26,3 +26,13 @@ data/walls_crags.csv
 data/horizons.npz
 data/qa/
 data/download.log
+
+# LiDAR-Punktwolken (Bayern OpenData, groß)
+lidar/
+*.laz
+data/lidar/*.bin
+data/lidar/*.bin.json
+data/download_lidar.log
+data/lidar_raster/
+data/walls_dgm.gpkg
+data/walls_crags_dgm.csv

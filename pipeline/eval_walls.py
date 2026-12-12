@@ -8,7 +8,9 @@ Pro Referenzzeile:
   - ok:      fehler ≤ TOL  (oder bei Türmen/mehreren Wänden: anteil ≥ 15 %)
 
 Aufruf: python3 pipeline/eval_walls.py   → Tabelle + data/walls_eval.csv
+        python3 pipeline/eval_walls.py --suffix _dgm   → liest walls_crags_dgm.csv, schreibt walls_eval_dgm.csv
 """
+import argparse
 import csv
 
 import numpy as np
@@ -25,8 +27,11 @@ def arc_distance(angle, arcs):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suffix", default="")
+    args = ap.parse_args()
     det = {}
-    with open(DATA / "walls_crags.csv", encoding="utf-8") as f:
+    with open(DATA / f"walls_crags{args.suffix}.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             det[int(r["crag_id"])] = r
     refs = [r for r in load_reference_rows() if parse_aspect_field(r["aspect"])]
@@ -55,9 +60,9 @@ def main():
                     "erkannt_haupt": d["main_dir"], "erkannt_bereiche": d["ranges"],
                     "fehler_grad": "" if err is None else round(err),
                     "anteil_passend": round(share, 2), "konfidenz": d["confidence"],
-                    "snap_m": d["snap_m"], "ok": "ja" if ok else "NEIN"})
+                    "snap_m": d["snap_m"], "quelle": d.get("source", "dgm1"), "ok": "ja" if ok else "NEIN"})
 
-    with open(DATA / "walls_eval.csv", "w", encoding="utf-8", newline="") as f:
+    with open(DATA / f"walls_eval{args.suffix}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)

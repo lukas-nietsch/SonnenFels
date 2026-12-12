@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Phase 2: Felswände aus dem DGM1 erkennen und in Segmente mit eigener Ausrichtung zerlegen.
+"""Phase 2: Felswände erkennen und in Segmente mit eigener Ausrichtung zerlegen.
+
+Quelle: LiDAR-Felsoberfläche 0,5 m (lidar_surface.py), wo alle Kacheln vorliegen, sonst DGM1 (1 m).
 
 Ablauf pro Fels:
-  1. DGM-Fenster ±WIN_R um den Fels lesen, Neigung/Exposition berechnen (Horn).
+  1. Fenster ±WIN_R um den Fels lesen, Neigung/Exposition berechnen (Horn).
   2. Felszellen = Neigung > SLOPE_MIN; zusammenhängende Bänder (8er-Nachbarschaft),
      Kleinstflächen < MIN_COMPONENT verwerfen.
   3. Zuordnung: Zelle gehört zum nächstgelegenen Fels (Voronoi) und liegt ≤ MAX_DIST entfernt.
@@ -25,60 +27,64 @@ import argparse
 import csv
 import math
 import time
-from collections import deque
 
 import numpy as np
 from osgeo import ogr, osr
 
-from common import (COMPASS8, DATA, DGM, TO_WGS, circmean, compass8, load_crags,
+from common import (COMPASS8, DATA, DGM, TO_WGS, circmean, compass8, label_fast, load_crags,
                     load_reference_rows, slope_aspect)
 
 SLOPE_MIN = 55.0        # Grad; Fels im DGM1 (verschmierte Wände)
+SLOPE_MIN_LIDAR = 60.0  # Grad; Fels in der LiDAR-Oberfläche (0,5 m, schärfer)
 WIN_R = 180             # m, Fensterradius
 SNAP_R = 30.0           # m, Band muss so nah am Felspunkt beginnen
 SNAP_R_FALLBACK = 100.0
 MAX_DIST = 150.0        # m, max. Ausdehnung eines Felsens um seinen Punkt
-MIN_COMPONENT = 6       # Zellen (kleine Türme!)
+MIN_COMPONENT = 6       # m² Grundfläche (kleine Türme!)
 SEG_BIN = 8             # m
-MIN_SEG_CELLS = 4
+MIN_SEG_CELLS = 4       # m² Grundfläche
 HIST_BINS = 36          # 10°-Klassen für die Auswertung
 SLOPE_CLASSES = (55, 65, 75)  # Untergrenzen der Steilheitsklassen (Polardiagramm)
 
 
-def label_components(mask):
-    """Zusammenhangskomponenten (8er-Nachbarschaft) per BFS. 0 = Hintergrund."""
-    labels = np.zeros(mask.shape, dtype=np.int32)
-    h, w = mask.shape
-    n = 0
-    for r0, c0 in zip(*np.nonzero(mask)):
-        if labels[r0, c0]:
-            continue
-        n += 1
-        labels[r0, c0] = n
-        q = deque([(r0, c0)])
-        while q:
-            r, c = q.popleft()
-            for dr in (-1, 0, 1):
-                for dc in (-1, 0, 1):
-                    rr, cc = r + dr, c + dc
-                    if 0 <= rr < h and 0 <= cc < w and mask[rr, cc] and not labels[rr, cc]:
-                        labels[rr, cc] = n
-                        q.append((rr, cc))
-    return labels, n
+class Source:
+    """Liefert je Fels das Höhenraster: LiDAR-Felsoberfläche (falls vollständig), sonst DGM1."""
+
+    def __init__(self, use_lidar=True):
+        self.dgm = DGM()
+        self.rs = None
+        if use_lidar:
+            try:
+                from lidar_surface import RockSurface
+                self.rs = RockSurface(self.dgm)
+            except Exception as e:  # keine LiDAR-Raster vorhanden
+                print(f"LiDAR nicht verfügbar ({e}) – nur DGM1")
+
+    def window(self, x, y, r):
+        """→ dict(z, ground, x0, y1, res, source, rock)"""
+        if self.rs is not None and self.rs.covered(x, y, r):
+            w = self.rs.window(x, y, r)
+            return {"z": w["surf"], "ground": w["ground"], "x0": w["x0"], "y1": w["y1"], "res": w["res"],
+                    "source": "lidar", "rock": w["rock"]}
+        z, x0, y1 = self.dgm.window(x, y, r)
+        return {"z": z, "ground": z, "x0": x0, "y1": y1, "res": 1.0, "source": "dgm1", "rock": None}
 
 
-def analyse_crag(crag, all_xy, all_ids, dgm):
-    z, x0, y1 = dgm.window(crag["x"], crag["y"], WIN_R)
-    slope, aspect = slope_aspect(z)
+def analyse_crag(crag, all_xy, all_ids, src):
+    w = src.window(crag["x"], crag["y"], WIN_R)
+    z, x0, y1, res = w["z"], w["x0"], w["y1"], w["res"]
+    slope, aspect = slope_aspect(z, res)
     valid = ~np.isnan(z)
     n = z.shape[0]
-    cx = x0 + np.arange(n) + 0.5          # Spalten-Mittelpunkte (x)
-    cy = y1 - np.arange(n) - 0.5          # Zeilen-Mittelpunkte (y)
+    cx = x0 + (np.arange(n) + 0.5) * res  # Spalten-Mittelpunkte (x)
+    cy = y1 - (np.arange(n) + 0.5) * res  # Zeilen-Mittelpunkte (y)
     X, Y = np.meshgrid(cx, cy)
+    cell = res * res
+    smin = SLOPE_MIN_LIDAR if w["source"] == "lidar" else SLOPE_MIN
 
-    rock = (slope > SLOPE_MIN) & valid
-    labels, ncomp = label_components(rock)
-    sizes = np.bincount(labels.ravel(), minlength=ncomp + 1)
+    rock = (slope > smin) & valid
+    labels, ncomp = label_fast(rock)
+    sizes = np.bincount(labels.ravel(), minlength=ncomp + 1) * cell
     rock &= sizes[labels] >= MIN_COMPONENT
 
     # Voronoi gegenüber Nachbarfelsen
@@ -91,9 +97,10 @@ def analyse_crag(crag, all_xy, all_ids, dgm):
     cand = rock & own
 
     result = {"snap_m": None, "confidence": "kein Fels", "segments": [], "hist": np.zeros(HIST_BINS),
-              "polar": np.zeros((HIST_BINS, len(SLOPE_CLASSES)))}
+              "polar": np.zeros((HIST_BINS, len(SLOPE_CLASSES))), "source": w["source"]}
+    raster = (z, slope, aspect, np.zeros_like(rock), x0, y1, res, smin)
     if not cand.any():
-        return result, (z, slope, aspect, np.zeros_like(rock), x0, y1)
+        return result, raster
 
     snap = float(d_own[cand].min())
     result["snap_m"] = snap
@@ -101,11 +108,13 @@ def analyse_crag(crag, all_xy, all_ids, dgm):
     comps = np.unique(labels[cand & (d_own <= radius)])
     comps = comps[comps > 0]
     sel = cand & np.isin(labels, comps)
+    raster = (z, slope, aspect, sel, x0, y1, res, smin)
     if not sel.any():
-        return result, (z, slope, aspect, sel, x0, y1)
+        return result, raster
 
-    # Flächengewicht ~ wahre Wandfläche einer Zelle (Grundriss 1 m² / cos(Neigung))
-    area = 1.0 / np.cos(np.radians(np.clip(slope, 0, 85)))
+    # Flächengewicht ~ wahre Wandfläche einer Zelle (Grundriss / cos(Neigung))
+    area = cell / np.cos(np.radians(np.clip(slope, 0, 85)))
+    ground = w["ground"]
     a_sel, w_sel = aspect[sel], area[sel]
     result["hist"] = np.bincount((a_sel // (360 / HIST_BINS)).astype(int) % HIST_BINS,
                                  weights=w_sel, minlength=HIST_BINS)
@@ -122,16 +131,18 @@ def analyse_crag(crag, all_xy, all_ids, dgm):
            + np.floor(ys / SEG_BIN).astype(np.int64)) * 8 + sector
     for k in np.unique(key):
         m = key == k
-        if m.sum() < MIN_SEG_CELLS:
+        if m.sum() * cell < MIN_SEG_CELLS:
             continue
         r_, c_ = rr[m], cc[m]
-        w = area[r_, c_]
+        wt = area[r_, c_]
         zz = z[r_, c_]
+        zb = float(np.nanmin(ground[r_, c_]))
         result["segments"].append({
-            "x": float(np.average(xs[m], weights=w)), "y": float(np.average(ys[m], weights=w)),
-            "aspect": circmean(aspect[r_, c_], w), "slope": float(np.average(slope[r_, c_], weights=w)),
-            "cells": int(m.sum()), "area": float(w.sum()),
-            "z_base": float(zz.min()), "z_top": float(zz.max()), "height": float(zz.max() - zz.min()),
+            "x": float(np.average(xs[m], weights=wt)), "y": float(np.average(ys[m], weights=wt)),
+            "aspect": circmean(aspect[r_, c_], wt), "slope": float(np.average(slope[r_, c_], weights=wt)),
+            "cells": int(m.sum()), "area": float(wt.sum()),
+            "z_base": min(zb, float(zz.min())), "z_top": float(zz.max()),
+            "height": float(zz.max() - min(zb, float(zz.min()))),
         })
 
     total = sum(s["area"] for s in result["segments"])
@@ -141,7 +152,7 @@ def analyse_crag(crag, all_xy, all_ids, dgm):
         result["confidence"] = "mittel"
     else:
         result["confidence"] = "hoch"
-    return result, (z, slope, aspect, sel, x0, y1)
+    return result, raster
 
 
 def summarize(hist):
@@ -181,10 +192,10 @@ def summarize(hist):
 
 
 # ---------------------------------------------------------------- Ausgabe
-def write_outputs(crags, results):
+def write_outputs(crags, results, suffix=""):
     srs = osr.SpatialReference()
     srs.ImportFromEPSG(25832)
-    path = DATA / "walls.gpkg"
+    path = DATA / f"walls{suffix}.gpkg"
     path.unlink(missing_ok=True)
     ds = ogr.GetDriverByName("GPKG").CreateDataSource(str(path))
 
@@ -202,7 +213,7 @@ def write_outputs(crags, results):
     cragf = [("crag_id", ogr.OFTInteger), ("name", ogr.OFTString), ("confidence", ogr.OFTString),
              ("main_aspect", ogr.OFTReal), ("main_dir", ogr.OFTString), ("ranges", ogr.OFTString),
              ("n_segments", ogr.OFTInteger), ("area", ogr.OFTReal), ("max_height", ogr.OFTReal),
-             ("snap_m", ogr.OFTReal), ("moved_m", ogr.OFTReal)] + [(f"s_{n}", ogr.OFTReal) for n in COMPASS8]
+             ("snap_m", ogr.OFTReal), ("moved_m", ogr.OFTReal), ("source", ogr.OFTString)] + [(f"s_{n}", ogr.OFTReal) for n in COMPASS8]
     crag_lyr = layer("crags", ogr.wkbPoint, cragf)
 
     rows = []
@@ -235,7 +246,7 @@ def write_outputs(crags, results):
                "area": round(sum(s["area"] for s in res["segments"]), 1),
                "max_height": round(max((s["height"] for s in res["segments"]), default=0), 1),
                "snap_m": None if res["snap_m"] is None else round(res["snap_m"], 1),
-               "moved_m": round(c["moved_m"], 1),
+               "moved_m": round(c["moved_m"], 1), "source": res["source"],
                **{f"s_{n}": round(shares.get(n, 0.0), 3) for n in COMPASS8}}
         f = ogr.Feature(crag_lyr.GetLayerDefn())
         for k, v in row.items():
@@ -252,7 +263,7 @@ def write_outputs(crags, results):
     ds.CommitTransaction()
     ds = None
 
-    with open(DATA / "walls_crags.csv", "w", encoding="utf-8", newline="") as f:
+    with open(DATA / f"walls_crags{suffix}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -264,16 +275,16 @@ def plot_crag(crag, res, raster, refs, out):
     import matplotlib.pyplot as plt
     from matplotlib.colors import hsv_to_rgb
 
-    z, slope, aspect, sel, x0, y1 = raster
-    n = z.shape[0]
+    z, slope, aspect, sel, x0, y1, cres, smin = raster
+    n = z.shape[0] * cres
     zf = np.where(np.isnan(z), np.nanmean(z), z)
-    gy, gx = np.gradient(zf)
+    gy, gx = np.gradient(zf, cres)
     sl, asp = np.arctan(np.hypot(gx, gy)), np.arctan2(-gx, gy)
     hs = np.sin(np.radians(45)) * np.cos(sl) + np.cos(np.radians(45)) * np.sin(sl) * np.cos(np.radians(315) - asp)
     ext = [x0 - crag["x"], x0 + n - crag["x"], y1 - n - crag["y"], y1 - crag["y"]]
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
     ax.imshow(hs, cmap="gray", extent=ext)
-    rock = slope > SLOPE_MIN
+    rock = slope > smin
     rgb = hsv_to_rgb(np.dstack([aspect / 360, np.ones_like(aspect), np.ones_like(aspect)]))
     ax.imshow(np.dstack([rgb, rock * 0.25 + sel * 0.7]), extent=ext)
     for s in res["segments"]:
@@ -293,7 +304,7 @@ def plot_crag(crag, res, raster, refs, out):
     peak, shares, ranges = summarize(res["hist"])
     ref_txt = "; ".join(r["aspect"] for r in refs) or "–"
     ax.set_title(f"{crag['id']} {crag['name']}\nerkannt: {ranges or '–'} (Haupt {compass8(peak) if peak is not None else '–'}"
-                 f"{'' if peak is None else f' {peak:.0f}°'}), Konfidenz {res['confidence']} | Referenz: {ref_txt}",
+                 f"{'' if peak is None else f' {peak:.0f}°'}), Konfidenz {res['confidence']}, {res['source']} | Referenz: {ref_txt}",
                  fontsize=9)
     lim = 110
     ax.set_xlim(-lim, lim)
@@ -311,6 +322,8 @@ def main():
     ap.add_argument("--ids", type=int, nargs="*")
     ap.add_argument("--reference", action="store_true", help="nur Felsen mit Referenz-Ausrichtung")
     ap.add_argument("--plot", action="store_true", help="QA-Bilder nach data/qa/")
+    ap.add_argument("--no-lidar", action="store_true", help="nur DGM1 verwenden (alter Stand)")
+    ap.add_argument("--out-suffix", default="", help="z. B. _dgm → data/walls_dgm.gpkg (Vergleich)")
     args = ap.parse_args()
 
     from common import parse_aspect_field
@@ -324,26 +337,27 @@ def main():
     ids = args.ids or (sorted(refs) if args.reference else sorted(crags))
     all_ids = np.array(sorted(crags))
     all_xy = np.array([(crags[i]["x"], crags[i]["y"]) for i in all_ids])
-    dgm = DGM()
+    src = Source(use_lidar=not args.no_lidar)
     if args.plot:
         (DATA / "qa").mkdir(exist_ok=True)
 
     t0 = time.time()
     results = {}
     for k, cid in enumerate(ids, 1):
-        res, raster = analyse_crag(crags[cid], all_xy, all_ids, dgm)
+        res, raster = analyse_crag(crags[cid], all_xy, all_ids, src)
         results[cid] = res
         if args.plot:
             plot_crag(crags[cid], res, raster, refs.get(cid, []), DATA / "qa" / f"{cid}.png")
         if k % 100 == 0:
             print(f"  {k}/{len(ids)} ({time.time() - t0:.0f} s)", flush=True)
-    write_outputs(crags, results)
-    conf = {}
+    write_outputs(crags, results, args.out_suffix)
+    conf, srcs = {}, {}
     for r in results.values():
         conf[r["confidence"]] = conf.get(r["confidence"], 0) + 1
+        srcs[r["source"]] = srcs.get(r["source"], 0) + 1
     print(f"{len(results)} Felsen in {time.time() - t0:.0f} s, "
-          f"{sum(len(r['segments']) for r in results.values())} Segmente, Konfidenz {conf}")
-    print("-> data/walls.gpkg, data/walls_crags.csv" + (", data/qa/*.png" if args.plot else ""))
+          f"{sum(len(r['segments']) for r in results.values())} Segmente, Konfidenz {conf}, Quelle {srcs}")
+    print(f"-> data/walls{args.out_suffix}.gpkg, data/walls_crags{args.out_suffix}.csv" + (", data/qa/*.png" if args.plot else ""))
 
 
 if __name__ == "__main__":

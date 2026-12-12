@@ -159,14 +159,74 @@ class DGM:
         return z, x0, y1
 
 
-def slope_aspect(z):
-    """Neigung und Exposition (Horn, 1 m Raster). Exposition = Blickrichtung der Fläche
+def slope_aspect(z, res=1.0):
+    """Neigung und Exposition (Horn, Rasterweite res in m). Exposition = Blickrichtung der Fläche
     (Richtung des Gefälles), 0° = N, im Uhrzeigersinn."""
     p = np.pad(z, 1, mode="edge")
     dzdx = ((p[:-2, 2:] + 2 * p[1:-1, 2:] + p[2:, 2:]) - (p[:-2, :-2] + 2 * p[1:-1, :-2] + p[2:, :-2])) / 8
     # Zeilen laufen nach Süden: dz/dy(Nord) = -(dz/dZeile)
     dzdrow = ((p[2:, :-2] + 2 * p[2:, 1:-1] + p[2:, 2:]) - (p[:-2, :-2] + 2 * p[:-2, 1:-1] + p[:-2, 2:])) / 8
     dzdy = -dzdrow
+    dzdx, dzdy = dzdx / res, dzdy / res
     slope = np.degrees(np.arctan(np.hypot(dzdx, dzdy)))
     aspect = (np.degrees(np.arctan2(-dzdx, -dzdy)) + 360) % 360
     return slope, aspect
+
+
+NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+def label_fast(mask):
+    """Zusammenhangskomponenten (8er-Nachbarschaft), vektorisiert per Minimum-Propagation mit
+    Pointer-Jumping. Rückgabe: labels (int32, 0 = Hintergrund, sonst 1..n), n."""
+    h, w = mask.shape
+    idx = np.full((h + 2, w + 2), -1, dtype=np.int64)
+    rr, cc = np.nonzero(mask)
+    m = len(rr)
+    labels = np.zeros((h, w), dtype=np.int32)
+    if m == 0:
+        return labels, 0
+    idx[rr + 1, cc + 1] = np.arange(m)
+    pairs = []
+    for dr, dc in NB8[4:]:  # jede Nachbarschaft nur einmal
+        nb = idx[rr + 1 + dr, cc + 1 + dc]
+        ok = nb >= 0
+        pairs.append((np.nonzero(ok)[0], nb[ok]))
+    a = np.concatenate([p[0] for p in pairs])
+    b = np.concatenate([p[1] for p in pairs])
+    lab = np.arange(m)
+    while True:
+        old = lab
+        lo = np.minimum(lab[a], lab[b])
+        new = lab.copy()
+        np.minimum.at(new, a, lo)
+        np.minimum.at(new, b, lo)
+        np.minimum.at(new, lab, new)  # Wurzeln verschmelzen
+        while True:
+            jumped = new[new]
+            if np.array_equal(jumped, new):
+                break
+            new = jumped
+        lab = new
+        if np.array_equal(lab, old):
+            break
+    _, comp = np.unique(lab, return_inverse=True)
+    labels[rr, cc] = comp + 1
+    return labels, int(comp.max()) + 1
+
+
+def dilate(mask, r):
+    """Binäre Dilatation mit quadratischem Element (±r Zellen)."""
+    out = mask.copy()
+    for _ in range(r):
+        p = np.pad(out, 1)
+        out = (p[:-2, :-2] | p[:-2, 1:-1] | p[:-2, 2:] | p[1:-1, :-2] | p[1:-1, 1:-1] | p[1:-1, 2:]
+               | p[2:, :-2] | p[2:, 1:-1] | p[2:, 2:])
+    return out
+
+
+def box_sum(a, r):
+    """Summe über (2r+1)²-Fenster (Ränder: Nullen)."""
+    c = np.pad(a, ((r + 1, r), (r + 1, r))).cumsum(0).cumsum(1)
+    n = 2 * r + 1
+    return c[n:, n:] - c[:-n, n:] - c[n:, :-n] + c[:-n, :-n]

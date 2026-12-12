@@ -1,0 +1,9 @@
+{
+  "name": "sonnenfels-laz-tools",
+  "private": true,
+  "type": "module",
+  "description": "LAZ-Ausschnitte für die Python-Pipeline extrahieren (ohne PDAL/laspy)",
+  "dependencies": {
+    "laz-perf": "^0.0.7"
+  }
+}
