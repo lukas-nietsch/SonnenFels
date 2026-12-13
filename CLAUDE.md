@@ -68,6 +68,11 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   → `data/dom1/<X_Y>.tif` (1-m-Maximum) + `data/dom1.vrt`. Kachelliste `data/tiles_dom20.txt`
   (Radius 500 m, 781 Kacheln, ~33 GB). URL `download1.bayernwolke.de/a/dom20/DOM/32<X_Y>_20_DOM.tif`;
   Bildflug laut TIFF-Tag Mai/Juni 2025 (belaubt). DOM-Mesh (SLPK) verworfen.
+- `pipeline/closures.py` – Sperrungen der IG Klettern (`ig-klettern.org/naturschutz/aktuelle-sperrungen/`,
+  HTML, nur Abschnitt Frankenjura) → `web/public/data/closures.json` (je Fels-ID: Art fest/flexibel/temporär,
+  regulärer Zeitraum MM-TT, gelistete Daten, vorzeitige Freigabe, Teilsperrung, Hinweis). Zuordnung per
+  Namen; Korrekturen in `data/closures_overrides.csv` (`--report` zeigt alles). Regelmäßig neu laufen
+  lassen und committen. Ersetzt `currentlyBlockedBool` der CSV (DAV Felsinfo, veraltet).
 - `pipeline/make_reference_layer.py` – alle Felsen als `data/reference_walls.gpkg` (QGIS-editierbar)
   + `.csv` zum manuellen Eintragen der Referenz-Ausrichtungen (`wall`, `aspect`, `source`,
   `notes`; Türme: Punkt pro Wand duplizieren). Überschreibt GPKG nur mit `--force`.
@@ -121,7 +126,9 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   21.3./21.6./21.12., Jetzt-Balken Sonne/Kronendach/Wald-/Geländeschatten/abgewandt, Polardiagramm, Horizont (Gelände + Wald) & Sonnenbahn, Jahresverlauf inkl. Wandfuß),
   Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an),
   Tage-Slider (Spur = Tageslänge) unter dem Datum, Info-Dialog „i“ (Beschreibung, GitHub, Quellen;
-  Quelle der Felsliste noch unklar → nur „Felsliste des Projekts“), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
+  Felsliste = DAV Felsinfo, Sperrungen = IG Klettern), `src/closures.js` (Sperrstatus je Tag:
+  Pins rot = gesperrt, orange gestrichelt = Teilsperrung; Karte „Sperrungen“ im Dashboard),
+  mobil: Dashboard über kompakter Zeitleiste (nur Tage-/Uhrzeit-Slider, `--tb-h` per ResizeObserver), `src/solar.js` (Segmentzustand, Tageskurve, Jahresreihe, `SunTable`,
   Farbskala), `src/charts.js` (SVG-Diagramme), `src/polar.js` (SVG-Polardiagramm),
   `src/style.css` (hell/dunkel, mobil: Panel als Bottom-Sheet).
   Start: `npm --prefix web run dev` bzw. Preview-Konfig `web` in `.claude/launch.json` (Port 5173).
@@ -219,8 +226,10 @@ Zeitzone Europe/Berlin inkl. Sommerzeit.
   2,3 / 0,3 h. Weihersmühler Wand Dez.: Gelände 4,7 h → Wald 0,4 h (Mitte), passt zur Beobachtung
   des Nutzers. Grenze 25 m willkürlich; Bäume > 300 m fehlen (Fernbereich nur DGM5).
 - Fernhorizont > 3–5 km ignoriert (wirkt nur Minuten bei Auf-/Untergang).
-- Felsdaten stammen vermutlich aus einer externen Datenbank → vor öffentlicher
-  Veröffentlichung Nutzungsrechte klären.
+- Felsdaten stammen aus DAV Felsinfo (Koordinaten; Sperrflag dort veraltet, nicht mehr genutzt) →
+  Nutzungsrechte klären. Sperrungen: IG Klettern (Stand siehe `closures.json`); Teilsperrung per
+  Schlüsselwörtern erkannt, flexible Sperrungen mit vorzeitiger Freigabe: voller Zeitraum geschätzt
+  (Beginn 01.01. → 31.07., sonst 30.06.).
 
 ## Phasenplan
 0. ✅ Setup: git init, `.gitignore`, Python (System).

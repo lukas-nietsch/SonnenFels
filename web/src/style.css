@@ -131,6 +131,29 @@ body.panel-open .timebar { left: calc((100vw - 392px) / 2); width: min(720px, ca
 .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); }
 .badge.conf-hoch { border-color: #fdba74; }
 .badge.blocked { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.badge.partial { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.map-legend i.ring.partial { border-color: #ea580c; border-style: dashed; }
+.closure-card.none { padding: 8px 12px; }
+.closure-card.none .hint { margin: 0; }
+.closure-card.closed { border-color: #fca5a5; background: color-mix(in srgb, #fee2e2 45%, var(--bg)); }
+.closure-card.partial { border-color: #fdba74; background: color-mix(in srgb, #ffedd5 45%, var(--bg)); }
+.closure-head { margin: 0 0 6px; font-size: 14px; }
+.closure-card.closed .closure-head { color: #b91c1c; }
+.closure-card.partial .closure-head { color: #c2410c; }
+ul.closures { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+ul.closures li { padding-left: 8px; border-left: 3px solid var(--line); }
+ul.closures li.active { border-left-color: #dc2626; }
+.cl-state { font-size: 11px; padding: 0 6px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); margin-left: 4px; }
+li.active .cl-state { background: #dc2626; color: #fff; }
+.muted-line { color: var(--muted); font-size: 12px; }
+.cl-note { font-size: 12px; margin-top: 2px; font-style: italic; }
+.closure-card a { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .closure-card.closed { background: color-mix(in srgb, #7f1d1d 30%, var(--bg)); }
+  .closure-card.partial { background: color-mix(in srgb, #7c2d12 30%, var(--bg)); }
+  .closure-card.closed .closure-head { color: #fca5a5; }
+  .closure-card.partial .closure-head { color: #fdba74; }
+}
 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .kpis > div { background: var(--bg-soft); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .kpi-label { font-size: 11px; color: var(--muted); }
@@ -234,8 +257,18 @@ table.levels tr.foot td:first-child { font-weight: 600; }
   .brand { display: none; }
   .timebar { bottom: 8px; padding: 8px 10px; }
   .sun-info { display: none; }
-  .panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62vh; }
-  body.panel-open .timebar { display: none; }
+  /* Dashboard als Bottom-Sheet über der (kompakten) Zeitleiste, Slider bleiben bedienbar */
+  .panel {
+    top: auto; left: 8px; right: 8px; width: auto;
+    bottom: calc(var(--tb-h, 100px) + 14px);
+    max-height: min(55dvh, calc(100dvh - var(--tb-h, 100px) - 84px));
+  }
+  body.panel-open .timebar .timebar-row:first-child,
+  body.panel-open .timebar .sun-times { display: none; }
+  body.panel-open .timebar {
+    left: 8px; right: 8px; width: auto; transform: none;
+    gap: 4px; padding-top: 8px; padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
   body.panel-open .leaflet-right { right: 0; }
   .map-legend { display: none; }
 }

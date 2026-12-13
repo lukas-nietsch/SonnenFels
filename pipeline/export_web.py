@@ -112,7 +112,7 @@ def main():
         s = summary.get(cid, {})
         entry = {
             "id": cid, "name": c["name"], "lat": round(lat, 6), "lon": round(lon, 6),
-            "blocked": c["blocked"], "areaId": c["area"],
+            "areaId": c["area"],
             "confidence": s.get("confidence") or "kein Fels",
             "mainAspect": s.get("main_aspect"), "mainDir": s.get("main_dir") or "",
             "ranges": s.get("ranges") or "", "maxHeight": s.get("max_height"),

@@ -1,0 +1,23 @@
+# Korrekturen für pipeline/closures.py: IG-Klettern-Name;Fels-IDs (Komma);partial (0/1, leer = automatisch)
+# crag_ids "-" = Fels ist nicht in der DAV-Felsliste (Nordjura) bzw. nicht sicher zuzuordnen.
+ig_name;crag_ids;partial
+Uhustein, Emporwand und Jörns Wand;2637;
+Dohlenwand;1952;
+Dachlwand;2350;1
+Herbstwand;2350;1
+Egloffsteiner Gemsenwand Nebenmassiv;2376;1
+Welzenbach Ged. Wand und Kleine Wand mit rechtem Nebenmassiv;2414;0
+Steinfelder Wand und Turm;2622,2623;0
+Mostvieler Talwand;1792,1793;0
+Kuhleutner Wand und Nebenfels;2603,4914;0
+Langer Berg Wände;2142,2143,2144;1
+Steinberg;4743;1
+Ankatal Südwand - Ankatalturm / Schluchtwand - Nebenfels -Nebenmassiv;2534;
+Frankendorf - Annasteinseite;2635;0
+Zwergenschlosshöhle innen;1863;1
+Neuhauser Turm;-;
+Hätzerkirche;-;
+Alfred Neumeister Gedenkwand;-;
+Schwedenfels;-;
+Grenzstein;-;
+Skiarena;-;

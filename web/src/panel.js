@@ -1,5 +1,6 @@
 // Dashboard-Panel für einen ausgewählten Fels.
 import { dayChart, horizonChart, levelStrips, yearChart } from './charts.js';
+import { closureLines, cragClosure } from './closures.js';
 import { renderPolar } from './polar.js';
 import { canopyHours, dayCurve, daySummary, levelSplit, prepareDetail, shares, yearSeries } from './solar.js';
 import { compass16, fmtMinutes, sunPath } from './sun.js';
@@ -45,9 +46,11 @@ export class Panel {
     this.yearCache = new Map();
   }
 
-  show(detail) {
+  show(detail, { closures = [], meta = {} } = {}) {
     const d = prepareDetail(detail);
     this.detail = d;
+    this.closures = closures;
+    this.closureMeta = meta;
     this.day = null;
     this.forest = null;
     this.hasH = d.hasHorizon;
@@ -55,7 +58,7 @@ export class Panel {
 
     const badges = [
       `<span class="badge conf-${esc(d.confidence.replace(' ', '-'))}">Erkennung: ${esc(CONF_LABEL[d.confidence] ?? d.confidence)}</span>`,
-      d.blocked ? '<span class="badge blocked">gesperrt</span>' : '',
+      '<span data-closure-badge></span>',
     ].join('');
     const slopeLegend = d.slopeClasses.map((lo, k) => {
       const hi = d.slopeClasses[k + 1];
@@ -79,6 +82,7 @@ export class Panel {
         <div><span class="kpi-label">Wandhöhe ca.</span><span class="kpi-value">${fmt(d.maxHeight, ' m')}</span></div>
         <div><span class="kpi-label">Wandfläche ca.</span><span class="kpi-value">${fmt(d.wallArea, ' m²')}</span></div>
       </section>
+      <section class="card closure-card" data-closure-card></section>
       ${this.hasH ? `
       <section class="card">
         <h3>Sonne an der Wand <span class="muted" data-day-label></span></h3>
@@ -140,6 +144,7 @@ export class Panel {
     this.forest = forest;
 
     if (dayChanged) {
+      this.renderClosures(day);
       this.path = sunPath(day, d.lat, d.lon, 10);
       if (this.hasH) this.computeDay(day);
       const fo = this.root.querySelector('[data-forest-only]');
@@ -187,6 +192,47 @@ export class Panel {
         { pts: this.path, cls: 'sel' },
       ], sun));
     }
+  }
+
+  /** Sperrungen (IG Klettern) für den gewählten Tag. */
+  renderClosures(day) {
+    const { status, items } = cragClosure(this.closures, day);
+    const badge = this.root.querySelector('[data-closure-badge]');
+    badge.outerHTML = status === 'closed'
+      ? '<span class="badge blocked" data-closure-badge>gesperrt</span>'
+      : status === 'partial'
+        ? '<span class="badge partial" data-closure-badge>teilweise gesperrt</span>'
+        : '<span data-closure-badge></span>';
+    const card = this.root.querySelector('[data-closure-card]');
+    const src = this.closureMeta.source
+      ? `<a href="${esc(this.closureMeta.source)}" target="_blank" rel="noopener">IG Klettern</a>`
+      : 'IG Klettern';
+    const stand = this.closureMeta.fetched ? `, Stand ${this.closureMeta.fetched.split('-').reverse().join('.')}` : '';
+    if (!items.length) {
+      card.className = 'card closure-card none';
+      card.innerHTML = `<p class="hint">Keine Sperrung in der Liste der ${src}${stand}. Vor Ort immer die Beschilderung beachten.</p>`;
+      return;
+    }
+    const head = {
+      closed: `<b>Am ${esc(deDate(day))} gesperrt</b>`,
+      partial: `<b>Am ${esc(deDate(day))} teilweise gesperrt</b>`,
+      open: `Am ${esc(deDate(day))} keine Sperrung`,
+    }[status];
+    card.className = `card closure-card ${status}`;
+    card.innerHTML = `<h3>Sperrungen</h3><p class="closure-head">${head}</p><ul class="closures">` +
+      items.map((x) => {
+        const L = closureLines(x);
+        const state = x.active ? (x.c.partial ? 'Teilsperrung aktiv' : 'aktiv') : x.released ? 'freigegeben' : 'nicht aktiv';
+        return `<li class="${x.active ? 'active' : ''}">
+          <div><b>${esc(L.period)}</b> · ${esc(x.c.reason || 'Sperrung')} <span class="cl-state">${state}</span></div>
+          <div class="muted-line">${esc(L.kind)}${x.c.partial ? ' · <b>Teilsperrung</b>' : ''}${
+            x.c.name !== this.detail.name ? ` · Eintrag „${esc(x.c.name)}“` : ''}</div>
+          ${L.extra.map((e) => `<div class="muted-line">${esc(e)}</div>`).join('')}
+          ${x.c.note ? `<div class="cl-note">${esc(x.c.note)}</div>` : ''}
+        </li>`;
+      }).join('') +
+      `</ul><p class="hint">Quelle: ${src}${stand}. Flexible Sperrungen können vorzeitig aufgehoben, neue kurzfristig
+        verhängt werden – Beschilderung vor Ort hat Vorrang.</p>`;
   }
 
   computeDay(day) {

@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 import L from 'leaflet';
+import { cragClosure } from './closures.js';
 import { Panel } from './panel.js';
 import { SunTable, segmentState, shareColor } from './solar.js';
 import { berlinDate, berlinMinutes, berlinToday, compass16, fmtMinutes, fmtTime, sunPosition, sunTimes } from './sun.js';
@@ -45,7 +46,8 @@ legend.onAdd = () => {
   div.innerHTML = '<b>Wand besonnt</b>' +
     '<div class="grad"></div><div class="grad-labels"><span>0 %</span><span>100 %</span></div>' +
     `<span><i style="background:${NO_DATA_COLOR}"></i>noch keine Auswertung</span>` +
-    '<span><i class="ring"></i>gesperrt</span>';
+    '<span><i class="ring"></i>gesperrt (am gewählten Tag)</span>' +
+    '<span><i class="ring partial"></i>teilweise gesperrt</span>';
   L.DomEvent.disableClickPropagation(div);
   return div;
 };
@@ -59,6 +61,8 @@ const state = {
   selected: null,   // Detail-JSON
   playing: false,
   sunTable: null,
+  closures: {},       // Fels-ID → Sperrungen (IG Klettern)
+  closureDay: null,
   forest: localStorage.getItem('sonnenfels.forest') !== '0',   // Wald (DOM) berücksichtigen
 };
 
@@ -77,19 +81,25 @@ const sunLayer = L.layerGroup().addTo(map);
 
 // ------------------------------------------------------------------ Felsen laden
 async function loadCrags() {
-  const [{ meta, crags }, table] = await Promise.all([
+  const [{ meta, crags }, table, closures] = await Promise.all([
     fetch(`${DATA}/crags.json`).then((r) => r.json()),
     fetch(`${DATA}/sun_table.bin`).then((r) => r.arrayBuffer()),
+    fetch(`${DATA}/closures.json`).then((r) => (r.ok ? r.json() : { closures: {} })).catch(() => ({ closures: {} })),
   ]);
+  state.closures = closures.closures;
+  state.closureMeta = { source: closures.source, fetched: closures.fetched };
   state.crags = crags;
   state.sunTable = new SunTable(new Uint8Array(table), meta.sunTable);
   for (const c of crags) {
     const m = L.circleMarker([c.lat, c.lon], {
       radius: c.sunRow != null ? 6 : 4,
-      color: c.blocked ? '#dc2626' : '#fff', weight: c.blocked ? 2.5 : 1.2,
+      color: '#fff', weight: 1.2,
       fillColor: NO_DATA_COLOR, fillOpacity: 0.95,
     }).addTo(map);
-    m.bindTooltip(`${c.name}${c.blocked ? ' (gesperrt)' : ''}`, { direction: 'top', offset: [0, -6] });
+    m.bindTooltip(() => {
+      const st = c.closure?.status;
+      return `${c.name}${st === 'closed' ? ' (gesperrt)' : st === 'partial' ? ' (teilweise gesperrt)' : ''}`;
+    }, { direction: 'top', offset: [0, -6] });
     m.on('click', () => select(c.id));
     markers.set(c.id, m);
   }
@@ -111,7 +121,7 @@ async function select(id) {
   const detail = await (await fetch(`${DATA}/crags/${id}.json`)).json();
   state.selected = detail;
   markers.get(id)?.setStyle({ radius: 9 }).bringToFront();
-  panel.show(detail);
+  panel.show(detail, { closures: state.closures[id] || [], meta: state.closureMeta });
   focusOn([detail.lat, detail.lon], Math.max(map.getZoom(), 17));
   update();
 }
@@ -139,6 +149,21 @@ function drawSegments(sun) {
     const p0 = [s.lat, s.lon];
     L.polyline([p0, offset(p0, s.aspect, 7)], { color, weight: 3, opacity: 0.9, interactive: false }).addTo(segLayer);
     L.circleMarker(p0, { radius: 2.5, color, weight: 1, fillOpacity: 1, interactive: false }).addTo(segLayer);
+  }
+}
+
+/** Sperrstatus der Pins für den gewählten Tag (nur bei Tageswechsel neu). */
+const CLOSURE_STYLE = {
+  closed: { color: '#dc2626', weight: 2.8, dashArray: null },
+  partial: { color: '#ea580c', weight: 2.4, dashArray: '3 2' },
+  open: { color: '#fff', weight: 1.2, dashArray: null },
+};
+function updateClosures() {
+  if (state.closureDay === state.day) return;
+  state.closureDay = state.day;
+  for (const c of state.crags) {
+    c.closure = cragClosure(state.closures[c.id], state.day);
+    markers.get(c.id)?.setStyle(CLOSURE_STYLE[c.closure.status]);
   }
 }
 
@@ -226,6 +251,7 @@ function update() {
   ui.sunInfo.title = `Aufgang ${fmtTime(times.sunrise)} · Mittag ${fmtTime(times.noon)} · Untergang ${fmtTime(times.sunset)}`;
   $('#sun-times').textContent = `↑ ${fmtTime(times.sunrise)}   ↓ ${fmtTime(times.sunset)}`;
 
+  updateClosures();
   drawSunRay(center, sun);
   drawSegments(sun);
   const c = map.getCenter();
@@ -286,5 +312,9 @@ ui.play.addEventListener('click', () => {
 });
 map.on('moveend', () => { if (!state.selected) update(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.selected && !about.open) select(null); });
+
+// Höhe der Zeitleiste als CSS-Variable (mobil sitzt das Dashboard darüber)
+const timebar = document.querySelector('.timebar');
+new ResizeObserver(() => document.body.style.setProperty('--tb-h', `${timebar.offsetHeight}px`)).observe(timebar);
 
 loadCrags().then(update);
