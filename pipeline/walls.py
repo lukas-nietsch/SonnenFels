@@ -31,7 +31,7 @@ import time
 import numpy as np
 from osgeo import ogr, osr
 
-from common import (COMPASS8, DATA, DGM, TO_WGS, circmean, compass8, label_fast, load_crags,
+from common import (COMPASS8, DATA, OUT, DGM, TO_WGS, circmean, compass8, label_fast, load_crags,
                     load_reference_rows, slope_aspect)
 
 SLOPE_MIN = 55.0        # Grad; Fels im DGM1 (verschmierte Wände)
@@ -195,7 +195,7 @@ def summarize(hist):
 def write_outputs(crags, results, suffix=""):
     srs = osr.SpatialReference()
     srs.ImportFromEPSG(25832)
-    path = DATA / f"walls{suffix}.gpkg"
+    path = OUT / f"walls{suffix}.gpkg"
     path.unlink(missing_ok=True)
     ds = ogr.GetDriverByName("GPKG").CreateDataSource(str(path))
 
@@ -263,7 +263,7 @@ def write_outputs(crags, results, suffix=""):
     ds.CommitTransaction()
     ds = None
 
-    with open(DATA / f"walls_crags{suffix}.csv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT / f"walls_crags{suffix}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -339,7 +339,7 @@ def main():
     all_xy = np.array([(crags[i]["x"], crags[i]["y"]) for i in all_ids])
     src = Source(use_lidar=not args.no_lidar)
     if args.plot:
-        (DATA / "qa").mkdir(exist_ok=True)
+        (OUT / "qa").mkdir(exist_ok=True)
 
     t0 = time.time()
     results = {}
@@ -347,7 +347,7 @@ def main():
         res, raster = analyse_crag(crags[cid], all_xy, all_ids, src)
         results[cid] = res
         if args.plot:
-            plot_crag(crags[cid], res, raster, refs.get(cid, []), DATA / "qa" / f"{cid}.png")
+            plot_crag(crags[cid], res, raster, refs.get(cid, []), OUT / "qa" / f"{cid}.png")
         if k % 100 == 0:
             print(f"  {k}/{len(ids)} ({time.time() - t0:.0f} s)", flush=True)
     write_outputs(crags, results, args.out_suffix)
@@ -357,7 +357,7 @@ def main():
         srcs[r["source"]] = srcs.get(r["source"], 0) + 1
     print(f"{len(results)} Felsen in {time.time() - t0:.0f} s, "
           f"{sum(len(r['segments']) for r in results.values())} Segmente, Konfidenz {conf}, Quelle {srcs}")
-    print(f"-> data/walls{args.out_suffix}.gpkg, data/walls_crags{args.out_suffix}.csv" + (", data/qa/*.png" if args.plot else ""))
+    print(f"-> {OUT}/walls{args.out_suffix}.gpkg, walls_crags{args.out_suffix}.csv" + (", data/qa/*.png" if args.plot else ""))
 
 
 if __name__ == "__main__":

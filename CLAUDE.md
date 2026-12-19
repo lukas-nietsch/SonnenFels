@@ -3,6 +3,7 @@
 > Status: **W1 + W2 + LiDAR (L1–L6) + Wald/Höhenstufen fertig** 2026-12-12 (Karte, Zeitleiste, Dashboard
 > mit Gelände- und Waldschatten (DOM20) je Höhenstufe Wandfuß/Mitte/Oben, Wand-Erkennung auf
 > LiDAR-Felsoberfläche, Horizonte für alle Konfidenzen).
+> Datensatz frankenjura.com (lokal) gerechnet + Vergleich (`data/fj/compare.md`), Umschalter in der App.
 > Nächster Schritt: W3 (Schatten-Overlay auf der Karte).
 > Beim Session-Start zuerst "Offene Fragen" und "Phasenplan" prüfen und aktualisieren.
 
@@ -35,6 +36,14 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
 *(Änderung ggü. erstem Plan "Horizont im Browser" – vom Nutzer bestätigt 2026-12-12.)*
 
 ## Vorhandene Daten
+- `crag_coordinates/frankenjuraCOM/frankenjura-crags.csv` (+ `.geojson`): 1527 Felsen von frankenjura.com
+  (2026-12-19), Spalten `id,name,region,latitude,longitude,height,orientation,vegetation,inclination,protection,
+  parking_latitude,parking_longitude,source_url`. **Parkplatz-Spalten/`type: parking` nicht als Fels verwenden.**
+  Feiner als DAV (Sektoren „… 01/02“, 29 Gruppen mit identischer Koordinate → als ein Fels gerechnet),
+  `orientation` (8 Richtungen/„verschieden“) als Vergleichsreferenz. Regionen außerhalb des Gebiets
+  (Altmühltal, Konstein, Regensburg, Fichtelgebirge/Steinwald = Granit, …) ausgeschlossen
+  (`FJ_EXCLUDED_REGIONS`) → 1352 Einträge / 1311 Felsen. **Nur lokal** (Nutzungsrechte ungeklärt):
+  `data/fj/`, `web/public/data/fj/` stehen in `.gitignore`.
 
 - `crag_coordinates/northern_frankenjura_coordinates.csv`: 813 Felsen,
   Spalten `id,name,longitude,latitude,marker,climbingArea,caption,currentlyBlockedBool`
@@ -77,6 +86,13 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   + `.csv` zum manuellen Eintragen der Referenz-Ausrichtungen (`wall`, `aspect`, `source`,
   `notes`; Türme: Punkt pro Wand duplizieren). Überschreibt GPKG nur mit `--force`.
   **Nach Bearbeitung durch Nutzer ist die GPKG die maßgebliche Referenz.**
+- **Datensätze:** alle Pipeline-Skripte nehmen `--dataset dav|fj` (Standard `dav`, auch Umgebungsvariable
+  `SONNENFELS_DATASET`); `common.OUT` = `data/` bzw. `data/fj/`, `common.WEB_DATA` = `web/public/data[/fj]`.
+  Eingaben (DGM/DOM/LiDAR-Raster) sind gemeinsam. Reihenfolge für fj:
+  `walls.py --dataset fj` → `horizons.py --dataset fj --all-confidence` → `export_web.py --dataset fj` →
+  `closures.py --dataset fj` → `node web/scripts/sunhours.mjs web/public/data/fj data/fj/sunhours_fj.csv`
+  (und für DAV `… web/public/data data/sunhours_dav.csv`) → `compare_datasets.py`
+  (→ `data/fj/compare.md`, `compare.csv`). Kachellisten `data/tiles_fj_{dgm,dom20,lidar}.txt`.
 - `pipeline/common.py` – Pfade, Felsdaten (`load_crags`: Position aus Referenz-GPKG falls
   verschoben), `DGM`-Fensterzugriff auf `data/dgm1.vrt`, `slope_aspect` (Horn; Exposition =
   Blickrichtung der Fläche, 0°=N, im Uhrzeigersinn), Himmelsrichtungs-Parser
@@ -124,7 +140,9 @@ auf der Karte / Schatten-Overlay brauchen später zusätzlich DGM im Browser
   `src/panel.js` (Dashboard: Sonnenstunden, Zeitfenster, Maximum, Tabelle + Zeitstreifen je
   Höhenstufe (Wandfuß!) inkl. Spalte „Kronendach“ (gefilterte Sonne, grün), Tageskurve mit
   21.3./21.6./21.12., Jetzt-Balken Sonne/Kronendach/Wald-/Geländeschatten/abgewandt, Polardiagramm, Horizont (Gelände + Wald) & Sonnenbahn, Jahresverlauf inkl. Wandfuß),
-  Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an),
+  Schalter „🌲 Wald“ in der Zeitleiste (localStorage, Standard an), Datensatz-Umschalter in der
+  Kopfleiste (nur sichtbar, wenn `data/fj/crags.json` lokal existiert; fj-Dashboard zeigt Angaben
+  und Link von frankenjura.com),
   Tage-Slider (Spur = Tageslänge) unter dem Datum, Info-Dialog „i“ (Beschreibung, GitHub, Quellen;
   Felsliste = DAV Felsinfo, Sperrungen = IG Klettern), `src/closures.js` (Sperrstatus je Tag:
   Pins rot = gesperrt, orange gestrichelt = Teilsperrung; Karte „Sperrungen“ im Dashboard),
@@ -291,6 +309,17 @@ mittel 188 / niedrig 86 / kein Fels 9 (DGM: 493/213/90/17). Referenz 33/43 ok, M
 Breitenberg Südwand, Ruine Leienfels, Erinnerungswand; neu > 30° daneben: Weidener Wand,
 Untere Gößweinsteiner Wände, Spieser Wand, Geckofels. Horizonte jetzt für alle Konfidenzen
 (776 Felsen); Web-Daten 20,7 MB.
+
+## Vergleich DAV ↔ frankenjura.com (2026-12-19, `data/fj/compare.md`)
+fj: 1311 Felsen, 32.601 Segmente, alle LiDAR; Konfidenz hoch 934 / mittel 246 / niedrig 120 / kein Fels 11;
+Horizonte 1252 Felsen; Web-Daten 48 MB (lokal). 46 LAZ-Kacheln nachgeladen (+1 vom NAS
+`Projects/2026_FrankenjuraFelsen/raw/laz`, dort nur 26 Kacheln), DGM/DOM ergänzt (dom1: 875, LiDAR: 580 Kacheln).
+Paarung 1142 fj → 718 DAV (Name/Lage), Koordinaten Median 37 m auseinander (90 % ≤ 107 m).
+Hauptausrichtung: Median-Differenz 11°, > 45° bei 23 %; stark abstandsabhängig (< 20 m: 12 %,
+50–100 m: 33 %, > 100 m: 49 %). Gegen fj-Ausrichtungsangabe (±45°): fj 68 %, DAV 67 %. Gegen Nutzer-
+Referenzen (±30°): DAV 85 %, fj 66 % (Referenzen gelten ganzen Felsen und Punkte wurden für DAV
+verschoben → begünstigt DAV; fj-Punkte oft einzelne Sektoren/Seiten von Türmen). Sonne 21.3. (Wald):
+|Δ| ≥ 1 h bei 14 %, ≥ 2 h bei 6 %. Sperrungen für fj noch offen (IG-Seite lieferte HTTP 500).
 
 ## Roadmap (vom Nutzer festgehalten)
 - **Variante B – durchlässiges Kronendach (später, mit Fotos):** Kronenvolumen je 1-m-Zelle

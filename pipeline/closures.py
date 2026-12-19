@@ -31,11 +31,11 @@ import re
 import unicodedata
 import urllib.request
 
-from common import DATA, ROOT, load_crags
+from common import DATA, DATASET, OUT as DATA_OUT, ROOT, WEB_DATA, load_crags
 
 URL = "https://ig-klettern.org/naturschutz/aktuelle-sperrungen/"
-OUT = ROOT / "web" / "public" / "data" / "closures.json"
-OVERRIDES = DATA / "closures_overrides.csv"
+OUT = WEB_DATA / "closures.json"
+OVERRIDES = DATA_OUT / "closures_overrides.csv"
 USER_AGENT = "sonnenFels-closures/0.1 (+https://github.com/lukas-nietsch/SonnenFels)"
 
 PARTIAL_WORDS = re.compile(r"\b(route|routen|sektor|sektoren|teil|wandteil|bereich|höhle|links|linke|linker|"

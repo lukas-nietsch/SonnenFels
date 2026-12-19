@@ -272,3 +272,9 @@ table.levels tr.foot td:first-child { font-weight: 600; }
   body.panel-open .leaflet-right { right: 0; }
   .map-legend { display: none; }
 }
+
+/* Datensatz-Umschalter (nur lokal sichtbar, wenn data/fj existiert) */
+#dataset { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--fg); max-width: 140px; }
+.fj-info { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.fj-info a { color: var(--accent); }

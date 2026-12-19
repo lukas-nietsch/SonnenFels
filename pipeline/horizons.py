@@ -40,7 +40,7 @@ from multiprocessing import Pool
 import numpy as np
 from osgeo import gdal, ogr
 
-from common import DATA, DGM
+from common import DATA, DGM, OUT
 
 OBS_OUT = 2.0
 FOOT_UP = 2.0          # m, Wandfuß-Beobachter über Gelände
@@ -205,7 +205,7 @@ def main():
     ap.add_argument("--no-lidar", action="store_true", help="nur DGM1 (alter Stand)")
     args = ap.parse_args()
 
-    ds = ogr.Open(str(DATA / "walls.gpkg"))
+    ds = ogr.Open(str(OUT / "walls.gpkg"))
     crags = {}
     for f in ds.GetLayerByName("crags"):
         if args.all_confidence or f.GetField("confidence") == "hoch":
@@ -234,9 +234,9 @@ def main():
                 hors.append(h)
             if k % 50 == 0:
                 print(f"  {k}/{len(jobs)} ({time.time() - t0:.0f} s)", flush=True)
-    np.savez_compressed(DATA / "horizons.npz", fid=np.array(fids), crag_id=np.array(cids),
+    np.savez_compressed(OUT / "horizons.npz", fid=np.array(fids), crag_id=np.array(cids),
                         horizon=np.array(hors, dtype=np.uint8))
-    print(f"fertig in {time.time() - t0:.0f} s -> data/horizons.npz"
+    print(f"fertig in {time.time() - t0:.0f} s -> {OUT}/horizons.npz"
           + ("" if DOM_VRT.exists() else "  (ohne DOM: Wald-Variante = Gelände)"))
 
 

@@ -15,7 +15,7 @@ import csv
 
 import numpy as np
 
-from common import DATA, angdiff, angle_in_arcs, load_reference_rows, parse_aspect_field
+from common import DATA, OUT, angdiff, angle_in_arcs, load_reference_rows, parse_aspect_field
 
 TOL = 30.0
 
@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--suffix", default="")
     args = ap.parse_args()
     det = {}
-    with open(DATA / f"walls_crags{args.suffix}.csv", encoding="utf-8") as f:
+    with open(OUT / f"walls_crags{args.suffix}.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             det[int(r["crag_id"])] = r
     refs = [r for r in load_reference_rows() if parse_aspect_field(r["aspect"])]
@@ -62,7 +62,7 @@ def main():
                     "anteil_passend": round(share, 2), "konfidenz": d["confidence"],
                     "snap_m": d["snap_m"], "quelle": d.get("source", "dgm1"), "ok": "ja" if ok else "NEIN"})
 
-    with open(DATA / f"walls_eval{args.suffix}.csv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT / f"walls_eval{args.suffix}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)

@@ -7,6 +7,10 @@ import { SunTable, segmentState, shareColor } from './solar.js';
 import { berlinDate, berlinMinutes, berlinToday, compass16, fmtMinutes, fmtTime, sunPosition, sunTimes } from './sun.js';
 
 const DATA = `${import.meta.env.BASE_URL}data`;
+// Fels-Datensätze: DAV Felsinfo (Standard, veröffentlicht) und frankenjura.com (nur lokal unter data/fj,
+// der Umschalter erscheint nur, wenn diese Daten vorhanden sind).
+const DATASETS = { dav: { dir: DATA, label: 'DAV Felsinfo' }, fj: { dir: `${DATA}/fj`, label: 'frankenjura.com' } };
+const dataDir = () => DATASETS[state.dataset]?.dir ?? DATA;
 const NO_DATA_COLOR = '#a8a29e';
 const SEG_COLOR = { sun: '#f59e0b', canopy: '#84cc16', forest: '#15803d', terrain: '#7c3aed', away: '#1e3a8a', night: '#1e3a8a' };
 
@@ -64,13 +68,14 @@ const state = {
   closures: {},       // Fels-ID → Sperrungen (IG Klettern)
   closureDay: null,
   forest: localStorage.getItem('sonnenfels.forest') !== '0',   // Wald (DOM) berücksichtigen
+  dataset: localStorage.getItem('sonnenfels.dataset') || 'dav',
 };
 
 const $ = (sel) => document.querySelector(sel);
 const ui = {
   date: $('#date'), slider: $('#time'), time: $('#time-label'), play: $('#play'),
   today: $('#today'), sunInfo: $('#sun-info'), track: $('#time-track'),
-  search: $('#search'), names: $('#crag-names'), forest: $('#forest'),
+  search: $('#search'), names: $('#crag-names'), forest: $('#forest'), dataset: $('#dataset'),
   day: $('#day'), dayLabel: $('#day-label'), dayTrack: $('#day-track'),
 };
 
@@ -81,10 +86,15 @@ const sunLayer = L.layerGroup().addTo(map);
 
 // ------------------------------------------------------------------ Felsen laden
 async function loadCrags() {
+  // Vorherigen Datensatz entfernen (beim Umschalten)
+  for (const m of markers.values()) m.remove();
+  markers.clear();
+  state.closureDay = null;
+  const dir = dataDir();
   const [{ meta, crags }, table, closures] = await Promise.all([
-    fetch(`${DATA}/crags.json`).then((r) => r.json()),
-    fetch(`${DATA}/sun_table.bin`).then((r) => r.arrayBuffer()),
-    fetch(`${DATA}/closures.json`).then((r) => (r.ok ? r.json() : { closures: {} })).catch(() => ({ closures: {} })),
+    fetch(`${dir}/crags.json`).then((r) => r.json()),
+    fetch(`${dir}/sun_table.bin`).then((r) => r.arrayBuffer()),
+    fetch(`${dir}/closures.json`).then((r) => (r.ok ? r.json() : { closures: {} })).catch(() => ({ closures: {} })),
   ]);
   state.closures = closures.closures;
   state.closureMeta = { source: closures.source, fetched: closures.fetched };
@@ -118,7 +128,7 @@ async function select(id) {
     update();
     return;
   }
-  const detail = await (await fetch(`${DATA}/crags/${id}.json`)).json();
+  const detail = await (await fetch(`${dataDir()}/crags/${id}.json`)).json();
   state.selected = detail;
   markers.get(id)?.setStyle({ radius: 9 }).bringToFront();
   panel.show(detail, { closures: state.closures[id] || [], meta: state.closureMeta });
@@ -317,4 +327,21 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.se
 const timebar = document.querySelector('.timebar');
 new ResizeObserver(() => document.body.style.setProperty('--tb-h', `${timebar.offsetHeight}px`)).observe(timebar);
 
-loadCrags().then(update);
+/** Datensatz-Umschalter nur zeigen, wenn der lokale frankenjura.com-Export existiert. */
+async function initDatasets() {
+  // Vite liefert für fehlende Dateien index.html (200) aus → Inhaltstyp prüfen
+  const ok = await fetch(`${DATASETS.fj.dir}/crags.json`, { method: 'HEAD' })
+    .then((r) => r.ok && (r.headers.get('content-type') || '').includes('json')).catch(() => false);
+  if (!ok) { state.dataset = 'dav'; return; }
+  ui.dataset.hidden = false;
+  ui.dataset.value = state.dataset;
+  ui.dataset.addEventListener('change', async () => {
+    state.dataset = ui.dataset.value;
+    localStorage.setItem('sonnenfels.dataset', state.dataset);
+    await select(null);
+    await loadCrags();
+    update();
+  });
+}
+
+initDatasets().then(loadCrags).then(update);

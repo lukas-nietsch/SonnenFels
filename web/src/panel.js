@@ -60,6 +60,10 @@ export class Panel {
       `<span class="badge conf-${esc(d.confidence.replace(' ', '-'))}">Erkennung: ${esc(CONF_LABEL[d.confidence] ?? d.confidence)}</span>`,
       '<span data-closure-badge></span>',
     ].join('');
+    // Datensatz frankenjura.com: Angaben der Quelle (Ausrichtung zum Vergleich mit der Erkennung, Link)
+    const fjInfo = d.url ? `<div class="fj-info">frankenjura.com: Ausrichtung <b>${esc(d.fjOrientation || '–')}</b>${
+      d.fjHeight ? ` · Höhe ${esc(d.fjHeight)}` : ''}${d.fjVegetation ? ` · Bewuchs ${esc(d.fjVegetation)}` : ''} ·
+      <a href="${esc(d.url)}" target="_blank" rel="noopener">Seite</a></div>` : '';
     const slopeLegend = d.slopeClasses.map((lo, k) => {
       const hi = d.slopeClasses[k + 1];
       return `<span><i class="sw bar-s${k}"></i>${hi ? `${lo}–${hi}°` : `≥ ${lo}°`}</span>`;
@@ -72,6 +76,7 @@ export class Panel {
         <div>
           <h2>${esc(d.name)}</h2>
           <div class="badges">${badges}</div>
+          ${fjInfo}
         </div>
         <button class="icon-btn" data-close aria-label="Schließen">✕</button>
       </header>

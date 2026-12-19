@@ -41,3 +41,8 @@ data/walls_crags_dgm.csv
 dom20/
 data/dom1/
 data/download_dom20.log
+
+# frankenjura.com-Datensatz: vorerst nur lokal (Nutzungsrechte ungeklärt)
+data/fj/
+crag_coordinates/frankenjuraCOM/
+web/public/data/fj/

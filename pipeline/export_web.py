@@ -32,9 +32,9 @@ import numpy as np
 
 from osgeo import ogr
 
-from common import DATA, ROOT, TO_WGS, load_crags
+from common import DATA, DATASET, OUT as DATA_OUT, ROOT, TO_WGS, WEB_DATA, load_crags
 
-OUT = ROOT / "web" / "public" / "data"
+OUT = WEB_DATA
 SLOPE_CLASSES = [55, 65, 75]  # Untergrenzen: 55–65°, 65–75°, ≥ 75°
 SUN_AZ_STEP, SUN_N_AZ = 5, 72
 SUN_ALT_STEP, SUN_N_ALT = 2, 36
@@ -66,7 +66,7 @@ def pack_horizon(h, aspect):
 
 def main():
     crags = load_crags()
-    ds = ogr.Open(str(DATA / "walls.gpkg"))
+    ds = ogr.Open(str(DATA_OUT / "walls.gpkg"))
 
     summary = {}
     for f in ds.GetLayerByName("crags"):
@@ -75,12 +75,12 @@ def main():
                                            "n_segments", "area", "max_height", "snap_m")}
 
     polars = {}
-    with open(DATA / "walls_crags.csv", encoding="utf-8") as f:
+    with open(DATA_OUT / "walls_crags.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             v = [float(x) for x in r["polar"].split()] if r["polar"] else []
             polars[int(r["crag_id"])] = [v[i:i + len(SLOPE_CLASSES)] for i in range(0, len(v), len(SLOPE_CLASSES))]
 
-    hz = np.load(DATA / "horizons.npz")
+    hz = np.load(DATA_OUT / "horizons.npz")
     horizon_by_fid = dict(zip(hz["fid"].tolist(), hz["horizon"]))
 
     segs, seg_h = {}, {}
@@ -117,6 +117,10 @@ def main():
             "mainAspect": s.get("main_aspect"), "mainDir": s.get("main_dir") or "",
             "ranges": s.get("ranges") or "", "maxHeight": s.get("max_height"),
         }
+        # frankenjura.com: Angaben der Quelle mitgeben (Ausrichtung zum Vergleich, Link zur Seite)
+        if DATASET == "fj":
+            entry.update({"fjOrientation": c["orientation"], "fjHeight": c["height_txt"],
+                          "fjVegetation": c["vegetation"], "url": c["url"], "members": c["members"]})
         seg = segs.get(cid, [])
         hs = seg_h.get(cid)
         has_h = bool(hs) and len(hs) == len(seg)
@@ -139,7 +143,7 @@ def main():
         }
         (OUT / "crags" / f"{cid}.json").write_text(json.dumps(detail, ensure_ascii=False, separators=(",", ":")))
 
-    meta = {"sunTable": {"azStep": SUN_AZ_STEP, "nAz": SUN_N_AZ, "altStep": SUN_ALT_STEP,
+    meta = {"dataset": DATASET, "sunTable": {"azStep": SUN_AZ_STEP, "nAz": SUN_N_AZ, "altStep": SUN_ALT_STEP,
                          "nAlt": SUN_N_ALT, "scale": SUN_SCALE, "rows": len(table) // 2,
                          "variants": ["Gelände", "Wald"]},
             "horizon": {"step": HOR_STEP, "n": HOR_N, "variants": ["Gelände", "Wald", "Kronendach"],
@@ -147,7 +151,9 @@ def main():
     (OUT / "sun_table.bin").write_bytes(np.array(table, dtype=np.uint8).tobytes())
     (OUT / "crags.json").write_text(json.dumps({"meta": meta, "crags": index}, ensure_ascii=False,
                                                separators=(",", ":")))
-    size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) / 1e6
+    # Größe nur dieses Datensatzes (Unterordner anderer Datensätze, z. B. fj/, nicht mitzählen)
+    files = [OUT / "crags.json", OUT / "sun_table.bin", *(OUT / "crags").glob("*.json")]
+    size = sum(p.stat().st_size for p in files) / 1e6
     print(f"{len(index)} Felsen ({len(table) // 2} mit Horizont), {sum(len(v) for v in segs.values())} Segmente -> "
           f"{OUT.relative_to(ROOT)} ({size:.1f} MB)")
 

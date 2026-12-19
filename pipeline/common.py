@@ -1,6 +1,9 @@
 """Gemeinsame Helfer der Pipeline: Pfade, Felsdaten, DGM-Zugriff, Himmelsrichtungen."""
 import csv
 import math
+import os
+import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +17,35 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CRAGS_CSV = ROOT / "crag_coordinates" / "northern_frankenjura_coordinates.csv"
 REFERENCE_GPKG = DATA / "reference_walls.gpkg"
+FJ_CSV = ROOT / "crag_coordinates" / "frankenjuraCOM" / "frankenjura-crags.csv"
+
+# ---------------------------------------------------------------- Datensätze
+# Die Pipeline kann für verschiedene Fels-Datensätze laufen:
+#   dav – DAV Felsinfo (northern_frankenjura_coordinates.csv), Ergebnisse in data/ und web/public/data/
+#   fj  – frankenjura.com (frankenjuraCOM/frankenjura-crags.csv), Ergebnisse in data/fj/ und
+#         web/public/data/fj/ (nur lokal, nicht im Repo)
+# Auswahl über `--dataset fj` auf der Kommandozeile jedes Pipeline-Skripts oder die Umgebungsvariable
+# SONNENFELS_DATASET. Das Argument wird hier schon beim Import ausgewertet und aus sys.argv entfernt,
+# damit alle Pfad-Konstanten (OUT, WEB_DATA) feststehen, bevor die Skripte sie benutzen; Worker-
+# Prozesse (multiprocessing, fork) erben die Umgebungsvariable.
+DATASETS = ("dav", "fj")
+if "--dataset" in sys.argv:
+    _i = sys.argv.index("--dataset")
+    os.environ["SONNENFELS_DATASET"] = sys.argv[_i + 1]
+    del sys.argv[_i:_i + 2]
+DATASET = os.environ.get("SONNENFELS_DATASET", "dav")
+if DATASET not in DATASETS:
+    raise SystemExit(f"unbekannter Datensatz {DATASET!r} (erlaubt: {', '.join(DATASETS)})")
+# Ergebnisordner des Datensatzes (Eingaben wie dgm1.vrt, dom1.vrt, LiDAR-Raster bleiben in DATA)
+OUT = DATA if DATASET == "dav" else DATA / DATASET
+WEB_DATA = ROOT / "web" / "public" / "data" if DATASET == "dav" else ROOT / "web" / "public" / "data" / DATASET
+OUT.mkdir(parents=True, exist_ok=True)
+
+# Regionen von frankenjura.com außerhalb des Untersuchungsgebiets (vom Nutzer ausgeschlossen, 2026-12-19)
+FJ_EXCLUDED_REGIONS = {
+    "Altmühltal und Donaudurchbruch", "Konstein", "Fichtelgebirge", "Steinwald", "Erlanger Oberland",
+    "Untere Regensburger Juratäler", "Obere Regensburger Juratäler", "Oberes Labertal", "Hahnenkamm",
+}
 DGM_VRT = DATA / "dgm1.vrt"
 
 TO_UTM = Transformer.from_crs("EPSG:4326", "EPSG:25832", always_xy=True)
@@ -90,7 +122,61 @@ def compass8(deg):
 
 # ---------------------------------------------------------------- Felsdaten
 def load_crags():
-    """Felsen aus der CSV; Position aus reference_walls.gpkg, falls dort verschoben."""
+    """Felsen des gewählten Datensatzes (siehe DATASET) als {id: {...}} in UTM 32."""
+    return _load_crags_fj() if DATASET == "fj" else _load_crags_dav()
+
+
+def _load_crags_fj():
+    """frankenjura.com: nur Fels-Koordinaten (Parkplatz-Spalten werden ignoriert), nur Regionen im
+    Untersuchungsgebiet. Einträge mit exakt gleicher Koordinate (Sektoren wie „… Linker/Rechter
+    Teil“) werden zu EINEM Fels zusammengefasst (Entscheidung Nutzer 2026-12-19): ID des ersten
+    Eintrags, Namen mit „ / “ verbunden, alle IDs in `members`.
+    Zusatzfelder: `region`, `orientation` (frankenjura.com-Angabe, z. B. „Südwest“, „verschieden“),
+    `height_txt`, `vegetation`, `inclination`, `url`."""
+    groups = {}
+    with open(FJ_CSV, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["region"] in FJ_EXCLUDED_REGIONS:
+                continue
+            groups.setdefault((r["latitude"].strip(), r["longitude"].strip()), []).append(r)
+    crags = {}
+    for (lat, lon), rows in groups.items():
+        rows.sort(key=lambda r: r["name"])
+        r0 = rows[0]
+        cid = int(r0["id"])
+        x, y = TO_UTM.transform(float(lon), float(lat))
+        # Ausrichtungen der Sektoren: gleiche Angabe → übernehmen, sonst „verschieden“
+        ors = {r["orientation"] for r in rows if r["orientation"] not in ("", "unbekannt")}
+        crags[cid] = {
+            "id": cid, "name": _group_name([r["name"] for r in rows]), "area": r0["region"],
+            "region": r0["region"], "members": [int(r["id"]) for r in rows],
+            "orientation": ors.pop() if len(ors) == 1 else ("verschieden" if ors else ""),
+            "height_txt": r0["height"], "vegetation": r0["vegetation"], "inclination": r0["inclination"],
+            "url": r0["source_url"],
+            "x_csv": x, "y_csv": y, "x": x, "y": y, "moved_m": 0.0,
+        }
+    return crags
+
+
+def _group_name(names):
+    """Anzeigename für zusammengefasste Sektoren: gemeinsamer Namensanfang + Anzahl, z. B.
+    „Mosenberger Wände 01 – Linkes Massiv“ … „05 – Rechtes Massiv“ → „Mosenberger Wände (5 Sektoren)“.
+    Ohne brauchbaren gemeinsamen Anfang werden die Namen mit „ / “ verbunden."""
+    if len(names) == 1:
+        return names[0]
+    base = os.path.commonprefix(names)
+    # nur ganze Wörter (sonst „Burglesauer Bl“ aus Block/Blöckchen)
+    if any(len(n) > len(base) and n[len(base)].isalnum() for n in names) and base[-1:].isalnum():
+        base = base.rsplit(" ", 1)[0] if " " in base else ""
+    base = base.rstrip(" -–|0123456789(").strip()
+    base = re.sub(r"\s*[-–|]\s*Sektor$", "", base)
+    if len(base) >= 4:
+        return f"{base} ({len(names)} Sektoren)"
+    return " / ".join(names)
+
+
+def _load_crags_dav():
+    """DAV Felsinfo: Felsen aus der CSV; Position aus reference_walls.gpkg, falls dort verschoben."""
     crags = {}
     with open(CRAGS_CSV, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -114,8 +200,9 @@ def load_crags():
 
 
 def load_reference_rows():
-    """Alle Zeilen der Referenz-GPKG (eine pro Wand) mit UTM-Koordinaten."""
-    if not REFERENCE_GPKG.exists():
+    """Alle Zeilen der Referenz-GPKG (eine pro Wand) mit UTM-Koordinaten.
+    Die Referenz gehört zum DAV-Datensatz (crag_id = DAV-ID); für andere Datensätze leer."""
+    if DATASET != "dav" or not REFERENCE_GPKG.exists():
         return []
     ds = ogr.Open(str(REFERENCE_GPKG))
     lyr = ds.GetLayer(0)
